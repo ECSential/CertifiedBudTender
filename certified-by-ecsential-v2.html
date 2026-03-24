@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certified by ECSential — Budtender Training</title>
+<meta name="description" content="De complete ECS-training voor coffeeshop medewerkers. 6 modules, interactief, wetenschappelijk onderbouwd, inclusief certificaat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --night:#0a0e1a; --navy:#0f1729; --navy2:#151e35; --navy3:#1c2847;
+  --amb:#e8931a; --amb2:#f4a830; --amb3:#ffd280; --amb-dim:rgba(232,147,26,0.1);
+  --green:#2d6a4f; --green2:#52b788; --green-dim:rgba(82,183,136,0.12);
+  --red:#e24b4a; --red-dim:rgba(226,75,74,0.1);
+  --smoke:rgba(255,255,255,0.05); --smoke2:rgba(255,255,255,0.09);
+  --text:#e8e4d8; --text2:#a09880; --text3:#5a5040;
+  --border:rgba(232,147,26,0.16); --border2:rgba(255,255,255,0.06);
+  --serif:'Playfair Display',Georgia,serif; --sans:'Syne',system-ui,sans-serif;
+  --rad:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--night);color:var(--text);font-size:16px;line-height:1.7;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 80% 10%,rgba(232,147,26,0.05) 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 10% 90%,rgba(45,106,79,0.05) 0%,transparent 60%);pointer-events:none;z-index:0}
+.page{position:relative;z-index:1}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:rgba(10,14,26,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:60px;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.nav-dot{width:7px;height:7px;border-radius:50%;background:var(--amb);box-shadow:0 0 8px var(--amb);animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-brand{font-family:var(--serif);font-size:.95rem;color:var(--text)}
+.nav-cert{font-size:.6rem;color:var(--amb);letter-spacing:.12em;text-transform:uppercase;margin-left:4px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-wrap{display:flex;gap:3px}
+.lang-btn{background:var(--smoke);border:1px solid var(--border);color:var(--text2);padding:3px 9px;border-radius:20px;font-family:var(--sans);font-size:.68rem;cursor:pointer;transition:all .15s}
+.lang-btn.active{background:var(--amb);color:var(--night);border-color:var(--amb)}
+.btn-nav-cta{background:var(--amb);color:var(--night);border:none;padding:7px 16px;border-radius:var(--rad);font-family:var(--sans);font-size:.75rem;font-weight:700;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:all .15s}
+.btn-nav-cta:hover{background:var(--amb2)}
+
+/* PROGRESS BAR */
+.prog-wrap{position:sticky;top:60px;z-index:190;background:rgba(15,23,41,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.65rem 1.5rem;display:none}
+.prog-inner{max-width:860px;margin:0 auto}
+.prog-top{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text3);margin-bottom:6px;letter-spacing:.05em}
+.prog-track{height:2px;background:rgba(232,147,26,0.12);border-radius:1px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--amb),var(--amb2));transition:width .5s cubic-bezier(.4,0,.2,1);box-shadow:0 0 6px var(--amb)}
+.mod-dots{display:flex;gap:5px;margin-top:7px}
+.mod-dot{flex:1;height:2px;border-radius:1px;background:rgba(232,147,26,0.12);cursor:pointer;transition:all .2s}
+.mod-dot.done{background:rgba(232,147,26,0.35)}
+.mod-dot.active{background:var(--amb);box-shadow:0 0 5px var(--amb)}
+
+/* HERO / LANDING */
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem 4rem;position:relative;overflow:hidden}
+.hero-glow{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 90% 60% at 50% 0%,rgba(232,147,26,0.07) 0%,transparent 60%),radial-gradient(ellipse 60% 80% at 50% 100%,rgba(45,106,79,0.04) 0%,transparent 60%);pointer-events:none}
+.hero-inner{position:relative;max-width:680px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amb);margin-bottom:1.5rem;border:1px solid var(--border);padding:5px 16px;border-radius:20px;background:var(--amb-dim)}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,7vw,4rem);line-height:1.08;margin-bottom:.75rem;color:#fff}
+.hero h1 em{font-style:italic;color:var(--amb)}
+.hero h1 .sub-h{display:block;font-size:clamp(.9rem,2.5vw,1.4rem);color:var(--text2);font-weight:400;font-family:var(--sans);margin-top:.2rem}
+.hero-desc{font-size:.95rem;color:var(--text2);max-width:480px;margin:0 auto 2rem;line-height:1.7}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-primary{padding:13px 28px;border-radius:var(--rad);font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s;background:var(--amb);color:var(--night);border:none;box-shadow:0 4px 20px rgba(232,147,26,0.3)}
+.btn-primary:hover{background:var(--amb2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,147,26,0.4)}
+.btn-ghost{padding:12px 24px;border-radius:var(--rad);font-family:var(--sans);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .15s;background:transparent;color:var(--text2);border:1px solid var(--border);text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:var(--amb);color:var(--amb)}
+.hero-stats{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;padding-top:2rem;border-top:1px solid var(--border)}
+.hstat-num{font-family:var(--serif);font-size:1.7rem;color:var(--amb);line-height:1}
+.hstat-label{font-size:.62rem;color:var(--text3);margin-top:2px;letter-spacing:.07em;text-transform:uppercase}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--amb),transparent);opacity:.3}
+
+/* SECTIONS */
+.lsec{padding:4rem 1.5rem}
+.lsec-inner{max-width:860px;margin:0 auto}
+.sec-eye{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin-bottom:.6rem}
+.sec-title{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.2rem);color:#fff;line-height:1.15;margin-bottom:.75rem}
+.sec-sub{font-size:.92rem;color:var(--text2);max-width:540px;line-height:1.7;margin-bottom:2rem}
+
+/* LANDING FEATURE CARDS */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:2rem}
+.feat-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--rad);padding:1.1rem;transition:border-color .15s}
+.feat-card:hover{border-color:var(--border)}
+.feat-icon{font-size:1.3rem;margin-bottom:.5rem}
+.feat-title{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.feat-text{font-size:.77rem;color:var(--text2);line-height:1.5}
+
+/* MODULE OVERVIEW ON LANDING */
+.mod-ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:2rem}
+.mod-ov-item{background:var(--navy2);padding:1rem;text-align:center}
+.mod-ov-num{font-family:var(--serif);font-size:1.4rem;color:var(--amb);line-height:1;margin-bottom:.3rem}
+.mod-ov-name{font-size:.75rem;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:.2rem}
+.mod-ov-sub{font-size:.65rem;color:var(--text3)}
+
+/* NAME INPUT */
+.name-box{background:var(--navy2);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1.5rem}
+.name-lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:.5rem}
+.name-row{display:flex;gap:8px;flex-wrap:wrap}
+.name-inp{flex:1;min-width:180px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--rad);background:var(--night);color:var(--text);font-family:var(--sans);font-size:.92rem;outline:none;transition:border-color .15s}
+.name-inp:focus{border-color:var(--amb)}
+.name-inp::placeholder{color:var(--text3)}
+.btn-start{background:var(--amb);color:var(--night);border:none;padding:10px 22px;border-radius:var(--rad);font-family:var(--sans);font-size:.82rem;font-weight:700;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:all .15s;white-space:nowrap}
+.btn-start:hover{background:var(--amb2)}
+
+/* TRAINING CONTENT */
+.train-wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.mod-hd{margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+.mod-tag{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin-bottom:.6rem;display:flex;align-items:center;gap:6px}
+.mod-tag::after{content:'';flex:1;height:1px;background:var(--border);max-width:60px}
+.mod-title{font-family:var(--serif);font-size:clamp(1.3rem,4vw,1.85rem);color:#fff;line-height:1.2;margin-bottom:.2rem}
+.mod-sub{font-size:.82rem;color:var(--text2);font-style:italic}
+.body-p{font-size:.95rem;line-height:1.78;color:var(--text2);margin-bottom:1rem}
+.callout{border-left:2px solid var(--amb);background:var(--amb-dim);padding:.875rem 1.1rem;border-radius:0 var(--rad) var(--rad) 0;font-style:italic;font-size:.9rem;color:var(--amb3);line-height:1.65;margin:1.25rem 0}
+.sec-lbl{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin-bottom:.7rem;margin-top:1.75rem;display:flex;align-items:center;gap:8px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* INFO CARDS */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin:1rem 0}
+.icard{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--rad);padding:1rem;transition:border-color .15s}
+.icard:hover{border-color:var(--border)}
+.icard-ico{font-size:1.2rem;margin-bottom:.4rem}
+.icard-title{font-size:.83rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
+.icard-text{font-size:.77rem;color:var(--text2);line-height:1.55}
+
+/* INTERACTIVE ECS DIAGRAM */
+.ecs-diagram{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1rem 0}
+.ecs-diagram-title{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem;text-align:center}
+.ecs-svg-wrap{position:relative;max-width:500px;margin:0 auto}
+.ecs-info-panel{background:var(--night);border:1px solid var(--border);border-radius:var(--rad);padding:1rem;margin-top:1rem;min-height:80px;font-size:.83rem;color:var(--text2);line-height:1.6}
+.ecs-info-title{font-weight:700;color:var(--amb);margin-bottom:.25rem;font-size:.85rem}
+
+/* MOLECULE COMPARISON */
+.mol-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:1rem 0}
+.mol-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--rad);padding:1rem;text-align:center;cursor:pointer;transition:all .2s}
+.mol-card:hover,.mol-card.active{border-color:var(--amb);background:var(--navy3)}
+.mol-card svg{margin-bottom:.5rem}
+.mol-name{font-weight:700;font-size:.85rem;color:var(--text);margin-bottom:.2rem}
+.mol-sub{font-size:.7rem;color:var(--text3)}
+.mol-detail{background:var(--night);border:1px solid var(--border);border-radius:var(--rad);padding:1rem;margin-top:.75rem;font-size:.82rem;color:var(--text2);line-height:1.6;display:none}
+.mol-detail.visible{display:block}
+.mol-detail-title{font-weight:700;color:var(--amb);margin-bottom:.3rem}
+
+/* MINI QUIZ (inline) */
+.mini-q-wrap{background:rgba(232,147,26,0.05);border:1px solid var(--border);border-radius:var(--rad);padding:1rem;margin:1.25rem 0}
+.mini-q-label{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);margin-bottom:.5rem}
+.mini-q-text{font-size:.88rem;color:var(--text);font-weight:700;margin-bottom:.75rem;line-height:1.45}
+.mini-opts{display:flex;flex-direction:column;gap:5px}
+.mini-opt{padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:.82rem;color:var(--text2);cursor:pointer;transition:all .15s;background:var(--smoke)}
+.mini-opt:hover{border-color:var(--amb);color:var(--text)}
+.mini-opt.correct{border-color:var(--green2);background:var(--green-dim);color:var(--text)}
+.mini-opt.wrong{border-color:var(--red);background:var(--red-dim);color:var(--text)}
+.mini-feedback{font-size:.78rem;margin-top:.5rem;padding:.5rem .75rem;border-radius:5px;display:none;line-height:1.5}
+.mini-feedback.visible{display:block}
+.mini-feedback.ok{background:var(--green-dim);color:#a8d8bc;border-left:2px solid var(--green2)}
+.mini-feedback.nope{background:var(--red-dim);color:#e8a0a0;border-left:2px solid var(--red)}
+
+/* TERPENE WHEEL */
+.terp-wheel-wrap{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1rem 0;text-align:center}
+.terp-wheel-title{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem}
+.terp-info{background:var(--night);border:1px solid var(--border);border-radius:var(--rad);padding:1rem;margin-top:1rem;min-height:90px;text-align:left}
+.terp-info-name{font-family:var(--serif);font-size:1.1rem;color:var(--amb);margin-bottom:.2rem}
+.terp-info-found{font-size:.72rem;color:var(--text3);margin-bottom:.35rem;font-style:italic}
+.terp-info-effect{font-size:.82rem;color:var(--text2);line-height:1.55}
+.terp-info-ecs{font-size:.75rem;color:var(--green2);margin-top:.35rem;font-weight:700}
+
+/* DOSING TIMELINE */
+.dose-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:1rem 0}
+.dose-card{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--rad);overflow:hidden}
+.dose-header{padding:.75rem 1rem;font-weight:700;font-size:.85rem}
+.dose-header.inhale{background:rgba(232,147,26,0.15);color:var(--amb)}
+.dose-header.oral{background:rgba(45,106,79,0.15);color:var(--green2)}
+.dose-header.sublingual{background:rgba(100,100,200,0.1);color:#8888e8}
+.dose-body{padding:.875rem 1rem}
+.dose-row{display:flex;justify-content:space-between;align-items:center;padding:.3rem 0;border-bottom:1px solid var(--border2);font-size:.8rem}
+.dose-row:last-child{border-bottom:none}
+.dose-key{color:var(--text3)}
+.dose-val{color:var(--text);font-weight:700}
+.dose-timeline{margin:1.5rem 0}
+.dtl-label{font-size:.72rem;color:var(--text3);margin-bottom:.75rem;letter-spacing:.06em}
+.dtl-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.dtl-name{font-size:.75rem;color:var(--text2);width:80px;flex-shrink:0}
+.dtl-bar-wrap{flex:1;height:20px;background:var(--navy3);border-radius:10px;overflow:hidden;position:relative}
+.dtl-bar{height:100%;border-radius:10px;position:absolute;left:0;top:0}
+.dtl-bar.inhale{background:linear-gradient(90deg,var(--amb),var(--amb2))}
+.dtl-bar.oral{background:linear-gradient(90deg,var(--green),var(--green2))}
+.dtl-bar.sub{background:linear-gradient(90deg,#5555bb,#8888e8)}
+.dtl-time{font-size:.7rem;color:var(--text3);width:70px;text-align:right;flex-shrink:0}
+
+/* INTERACTIVE SLIDER */
+.dose-slider-wrap{background:var(--navy2);border:1px solid var(--border);border-radius:var(--rad);padding:1.25rem;margin:1rem 0}
+.dose-sl-label{font-size:.72rem;color:var(--text2);margin-bottom:.5rem}
+.dose-sl-row{display:flex;align-items:center;gap:12px}
+.dose-sl{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--navy3);outline:none}
+.dose-sl::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--amb);cursor:pointer;box-shadow:0 0 8px rgba(232,147,26,0.5)}
+.dose-sl-val{font-family:var(--serif);font-size:1rem;color:var(--amb);min-width:60px;text-align:right}
+.dose-sl-advice{font-size:.8rem;color:var(--text2);margin-top:.75rem;padding:.625rem;background:var(--night);border-radius:6px;border-left:2px solid var(--amb);line-height:1.55}
+
+/* RISK CARDS */
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:1rem 0}
+.risk-card{border-radius:var(--rad);padding:1rem;border-left:2px solid}
+.risk-card.low{background:var(--green-dim);border-color:var(--green2)}
+.risk-card.mid{background:rgba(232,147,26,0.08);border-color:var(--amb)}
+.risk-card.high{background:var(--red-dim);border-color:var(--red)}
+.risk-title{font-weight:700;font-size:.85rem;margin-bottom:.3rem}
+.risk-card.low .risk-title{color:var(--green2)}
+.risk-card.mid .risk-title{color:var(--amb)}
+.risk-card.high .risk-title{color:var(--red)}
+.risk-text{font-size:.78rem;color:var(--text2);line-height:1.55}
+
+/* DECISION TREE */
+.dtree{margin:1rem 0}
+.dtree-node{background:var(--navy2);border:1px solid var(--border2);border-radius:var(--rad);padding:1rem;margin-bottom:8px}
+.dtree-q{font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:.75rem;line-height:1.4}
+.dtree-opts{display:flex;gap:8px;flex-wrap:wrap}
+.dtree-opt{padding:7px 14px;border-radius:var(--rad);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .15s;border:1px solid}
+.dtree-opt.yes{background:var(--green-dim);color:var(--green2);border-color:var(--green2)}
+.dtree-opt.yes:hover{background:rgba(82,183,136,0.2)}
+.dtree-opt.no{background:var(--red-dim);color:#e8a0a0;border-color:var(--red)}
+.dtree-opt.no:hover{background:rgba(226,75,74,0.15)}
+.dtree-result{display:none;margin-top:.75rem;padding:.75rem;border-radius:6px;font-size:.82rem;line-height:1.55}
+.dtree-result.visible{display:block}
+.dtree-result.proceed{background:var(--green-dim);color:#a8d8bc;border-left:2px solid var(--green2)}
+.dtree-result.caution{background:rgba(232,147,26,0.1);color:var(--amb3);border-left:2px solid var(--amb)}
+.dtree-result.stop{background:var(--red-dim);color:#e8a0a0;border-left:2px solid var(--red)}
+
+/* PRODUCT BUILDER */
+.pb-wrap{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1rem 0}
+.pb-title{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem}
+.pb-step{margin-bottom:1.25rem}
+.pb-step-label{font-size:.72rem;font-weight:700;color:var(--amb);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+.pb-opts{display:flex;gap:6px;flex-wrap:wrap}
+.pb-opt{padding:6px 13px;border-radius:20px;font-size:.78rem;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:var(--smoke);color:var(--text2)}
+.pb-opt:hover{border-color:var(--amb);color:var(--amb)}
+.pb-opt.active{background:var(--amb-dim);border-color:var(--amb);color:var(--amb)}
+.pb-result{background:var(--night);border:1px solid var(--border);border-radius:var(--rad);padding:1.1rem;margin-top:1rem;display:none}
+.pb-result.visible{display:block}
+.pb-result-title{font-family:var(--serif);font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+.pb-result-badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-right:4px;margin-bottom:.5rem}
+.pb-result-badge.good{background:var(--green-dim);color:var(--green2)}
+.pb-result-badge.caution{background:var(--amb-dim);color:var(--amb)}
+.pb-result-text{font-size:.83rem;color:var(--text2);line-height:1.65}
+.pb-result-warning{font-size:.78rem;color:#e8a0a0;margin-top:.5rem;padding:.5rem;background:var(--red-dim);border-radius:5px}
+
+/* MODULE NAV */
+.mod-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.btn-mod{padding:9px 20px;border-radius:var(--rad);font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .15s;border:1px solid var(--border);background:transparent;color:var(--text2)}
+.btn-mod:hover{background:var(--smoke2);color:var(--text);border-color:var(--amb)}
+.btn-mod:disabled{opacity:.22;cursor:default;pointer-events:none}
+.btn-mod.primary{background:var(--amb);color:var(--night);border-color:var(--amb)}
+.btn-mod.primary:hover{background:var(--amb2)}
+
+/* CERTIFICATE */
+.cert-page-wrap{max-width:700px;margin:0 auto;padding:3rem 1.5rem;text-align:center}
+.cert-eye{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amb);margin-bottom:.75rem}
+.cert-box{background:var(--navy);border:1px solid var(--amb);border-radius:16px;padding:2.75rem 2rem;position:relative;overflow:hidden;margin-bottom:1.25rem;box-shadow:0 0 50px rgba(232,147,26,0.1)}
+.cert-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green),var(--amb),var(--amb2))}
+.cert-wm{position:absolute;bottom:10px;right:20px;font-family:var(--serif);font-size:6rem;color:rgba(232,147,26,0.03);line-height:1;pointer-events:none}
+.cert-seal{width:58px;height:58px;border-radius:50%;background:var(--amb);display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-size:.52rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--night);text-align:center;line-height:1.4;box-shadow:0 0 22px rgba(232,147,26,0.4)}
+.cert-org{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amb);margin-bottom:.3rem}
+.cert-main-title{font-family:var(--serif);font-size:1.65rem;color:#fff;margin-bottom:.2rem}
+.cert-main-sub{font-size:.75rem;color:var(--text3);font-style:italic;margin-bottom:1.25rem}
+.cert-div{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:1.1rem 0}
+.cert-presents{font-size:.72rem;color:var(--text3);margin-bottom:.3rem}
+.cert-name{font-family:var(--serif);font-size:2rem;color:var(--amb);min-height:2.6rem;line-height:1.2;margin-bottom:.4rem}
+.cert-course{font-size:.8rem;color:var(--text2);margin-bottom:1.1rem}
+.cert-mods{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;text-align:left;margin-bottom:1rem}
+.cert-mod-item{font-size:.7rem;color:var(--text2);display:flex;align-items:center;gap:5px}
+.cert-check{color:var(--green2)}
+.cert-footer{display:flex;justify-content:space-between;align-items:flex-end}
+.cert-sig-name{font-family:var(--serif);font-size:1rem;color:var(--text);font-style:italic}
+.cert-sig-label{font-size:.6rem;color:var(--text3)}
+.cert-date{font-size:.65rem;color:var(--text3)}
+.cert-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:1.25rem}
+.btn-cert{display:inline-block;padding:10px 22px;border-radius:var(--rad);font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .15s;text-decoration:none}
+.btn-cert.primary{background:var(--amb);color:var(--night);border:none}
+.btn-cert.primary:hover{background:var(--amb2)}
+.btn-cert.ghost{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.btn-cert.ghost:hover{border-color:var(--amb);color:var(--amb)}
+.cta-fin{background:var(--navy2);border:1px solid var(--border);border-radius:12px;padding:1.75rem;text-align:center}
+.cta-fin-title{font-family:var(--serif);font-size:1.3rem;color:#fff;margin-bottom:.4rem}
+.cta-fin-sub{font-size:.85rem;color:var(--text2);margin-bottom:1.1rem;line-height:1.6;max-width:420px;margin-left:auto;margin-right:auto}
+
+footer{background:var(--navy);border-top:1px solid var(--border);text-align:center;padding:1.75rem 1rem;font-size:.7rem;color:var(--text3)}
+footer a{color:var(--amb);text-decoration:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:fadeUp .38s ease both}
+.anim2{animation:fadeUp .38s .1s ease both}
+.anim3{animation:fadeUp .38s .18s ease both}
+
+@media(max-width:520px){
+  .hero h1{font-size:1.9rem}
+  .cert-mods{grid-template-columns:1fr}
+  .cert-box{padding:2rem 1.1rem}
+  .btn-nav-cta{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav class="nav">
+  <a class="nav-logo" href="#" onclick="showLanding()">
+    <div class="nav-dot"></div>
+    <span class="nav-brand">ECSential</span>
+    <span class="nav-cert" id="t-navcert">Certified</span>
+  </a>
+  <div class="nav-right">
+    <div class="lang-wrap">
+      <button class="lang-btn active" onclick="setLang('nl')">NL</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <button class="btn-nav-cta" id="t-navcta" onclick="scrollToStart()">Start training</button>
+  </div>
+</nav>
+
+<div class="prog-wrap" id="prog-wrap">
+  <div class="prog-inner">
+    <div class="prog-top"><span id="t-prog">Module 1 van 6</span><span id="prog-pct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="mod-dots" id="mod-dots"></div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div id="landing">
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow anim"><span style="width:5px;height:5px;border-radius:50%;background:var(--amb);display:inline-block;animation:pulse 2s infinite"></span><span id="t-eyebrow">Professionele training · coffeeshop personeel</span></div>
+      <h1 class="anim2"><em id="t-h1em">Certified</em><br><span id="t-h1b">by ECSential</span><span class="sub-h" id="t-h1sub">Budtender Training — 6 modules</span></h1>
+      <p class="hero-desc anim3" id="t-hdesc">Je weet THC, CBD en terpenen. Nu leer je de biologie erachter. De complete training om gecertificeerd ECSential Budtender te worden.</p>
+      <div class="hero-btns anim3">
+        <button class="btn-primary" id="t-hbtn1" onclick="scrollToStart()">Start de training</button>
+        <a class="btn-ghost" href="https://ecsential.com" id="t-hbtn2">Over ECSential</a>
+      </div>
+      <div class="hero-stats anim3">
+        <div><div class="hstat-num">6</div><div class="hstat-label" id="t-hs1">Modules</div></div>
+        <div><div class="hstat-num">~60</div><div class="hstat-label" id="t-hs2">Minuten</div></div>
+        <div><div class="hstat-num">7</div><div class="hstat-label" id="t-hs3">Interactieve tools</div></div>
+        <div><div class="hstat-num">1</div><div class="hstat-label" id="t-hs4">Certificaat</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="divider"></div>
+  <section class="lsec">
+    <div class="lsec-inner">
+      <div class="sec-eye" id="t-why-eye">Waarom deze training</div>
+      <h2 class="sec-title" id="t-why-title">De biologie achter wat je verkoopt</h2>
+      <p class="sec-sub" id="t-why-sub">9 van de 10 coffeeshop medewerkers kennen THC en CBD maar hebben nog nooit van het endocannabinoide systeem gehoord. Na deze training kun je klanten echt uitleggen wat er in hun lichaam gebeurt.</p>
+      <div class="feat-grid">
+        <div class="feat-card"><div class="feat-icon">🔬</div><div class="feat-title" id="t-f1t">Interactief ECS-diagram</div><div class="feat-text" id="t-f1x">Klik op lichaamsdelen en ontdek waar CB1 en CB2 receptoren zitten en wat ze doen.</div></div>
+        <div class="feat-card"><div class="feat-icon">🌿</div><div class="feat-title" id="t-f2t">Terpeenwiel</div><div class="feat-text" id="t-f2x">Draai het wiel en leer elk terpeenprofiel kennen met geur, effect en ECS-link.</div></div>
+        <div class="feat-card"><div class="feat-icon">⚗️</div><div class="feat-title" id="t-f3t">Productbouwer</div><div class="feat-text" id="t-f3x">Bouw een advies voor een klantprofiel en zie meteen of het biologisch klopt.</div></div>
+        <div class="feat-card"><div class="feat-icon">⚠️</div><div class="feat-title" id="t-f4t">Risico beslisboom</div><div class="feat-text" id="t-f4x">Interactieve beslisboom: mag ik dit adviseren? Leer je grenzen als budtender kennen.</div></div>
+        <div class="feat-card"><div class="feat-icon">💊</div><div class="feat-title" id="t-f5t">Dosering & tijdlijn</div><div class="feat-text" id="t-f5x">Visuele vergelijking van inhalatie, oraal en sublinguaal met werkingstijden.</div></div>
+        <div class="feat-card"><div class="feat-icon">🏆</div><div class="feat-title" id="t-f6t">Gecertificeerd</div><div class="feat-text" id="t-f6x">Na alle 6 modules ontvang je het ECSential Budtender Certificaat met je naam.</div></div>
+      </div>
+      <div class="sec-eye" style="margin-top:2.5rem" id="t-mods-eye">De 6 modules</div>
+      <div class="mod-ov-grid" id="mod-ov-grid"></div>
+      <div id="start-section">
+        <div class="sec-eye" id="t-start-eye">Begin hier</div>
+        <h2 class="sec-title" id="t-start-title">Klaar voor je certificaat?</h2>
+        <div class="name-box">
+          <div class="name-lbl" id="t-namelbl">Jouw naam voor het certificaat</div>
+          <div class="name-row">
+            <input class="name-inp" type="text" id="name-inp" placeholder="Vul hier je naam in...">
+            <button class="btn-start" id="t-startbtn" onclick="startTraining()">Start training →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TRAINING -->
+<div id="training" style="display:none">
+  <div class="train-wrap" id="train-content"></div>
+</div>
+
+<!-- CERTIFICATE -->
+<div id="certpage" style="display:none">
+  <div class="cert-page-wrap">
+    <div class="cert-eye" id="t-ceye">Training voltooid</div>
+    <div class="cert-box">
+      <div class="cert-wm">ECS</div>
+      <div class="cert-seal">ECSential<br>Certified</div>
+      <div class="cert-org">ECSential</div>
+      <div class="cert-main-title" id="t-ctitle">Certificaat van Deelname</div>
+      <div class="cert-main-sub" id="t-csub">Certified by ECSential — Budtender Training</div>
+      <div class="cert-div"></div>
+      <div class="cert-presents" id="t-cpresents">Dit certificaat wordt uitgereikt aan</div>
+      <div class="cert-name" id="cert-name-el"></div>
+      <div class="cert-course" id="t-ccourse">heeft de ECSential Budtender Training (6 modules) succesvol afgerond</div>
+      <div class="cert-div"></div>
+      <div class="cert-mods" id="cert-mods-el"></div>
+      <div class="cert-footer">
+        <div><div class="cert-sig-name">ECSential</div><div class="cert-sig-label" id="t-csiglbl">Opleider · ecsential-budtender.com</div></div>
+        <div class="cert-date" id="cert-date-el"></div>
+      </div>
+    </div>
+    <div class="cert-actions">
+      <button class="btn-cert primary" onclick="window.print()" id="t-cprint">Sla op / Print</button>
+      <button class="btn-cert ghost" onclick="restartAll()" id="t-crestart">Opnieuw</button>
+    </div>
+    <div class="cta-fin">
+      <div class="cta-fin-title" id="t-ctatitle">Je bent ECSential Budtender Certified.</div>
+      <p class="cta-fin-sub" id="t-ctasub">Stuur klanten die meer willen weten naar ECSential voor gratis tools en een persoonlijk ECS-profiel.</p>
+      <a class="btn-cert primary" href="https://ecsential.com" id="t-ctabtn">Ga naar ECSential</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Certified by ECSential · 2026 · <a href="https://ecsential-budtender.com">ecsential-budtender.com</a> · <a href="https://ecsential.com">ecsential.com</a></p>
+  <p style="margin-top:4px">Uitsluitend voor educatieve doeleinden. Geen medisch advies.</p>
+</footer>
+</div>
+
+<script>
+var lang='nl', curMod=0, modAnswered=new Array(6).fill(false), modSelections=new Array(6).fill(-1), participantName='', miniQuizState={};
+
+var LANG={
+  nl:{navcert:'Certified',navcta:'Start training',eyebrow:'Professionele training · coffeeshop personeel',
+    h1em:'Certified',h1b:'by ECSential',h1sub:'Budtender Training — 6 modules',
+    hdesc:'Je weet THC, CBD en terpenen. Nu leer je de biologie erachter. De complete training om gecertificeerd ECSential Budtender te worden.',
+    hbtn1:'Start de training',hbtn2:'Over ECSential',
+    hs1:'Modules',hs2:'Minuten',hs3:'Interactieve tools',hs4:'Certificaat',
+    whyEye:'Waarom deze training',whyTitle:'De biologie achter wat je verkoopt',
+    whySub:'9 van de 10 coffeeshop medewerkers kennen THC en CBD maar hebben nog nooit van het endocannabinoide systeem gehoord. Na deze training kun je klanten echt uitleggen wat er in hun lichaam gebeurt.',
+    f1t:'Interactief ECS-diagram',f1x:'Klik op lichaamsdelen en ontdek waar CB1 en CB2 receptoren zitten.',
+    f2t:'Terpeenwiel',f2x:'Draai het wiel en leer elk terpeenprofiel kennen.',
+    f3t:'Productbouwer',f3x:'Bouw een advies voor een klantprofiel en zie of het klopt.',
+    f4t:'Risico beslisboom',f4x:'Interactieve beslisboom: mag ik dit adviseren?',
+    f5t:'Dosering & tijdlijn',f5x:'Visuele vergelijking van toedieningsvormen.',
+    f6t:'Gecertificeerd',f6x:'Na alle 6 modules ontvang je het ECSential Budtender Certificaat.',
+    modsEye:'De 6 modules',startEye:'Begin hier',startTitle:'Klaar voor je certificaat?',
+    namelbl:'Jouw naam voor het certificaat',nameph:'Vul hier je naam in...',startbtn:'Start training →',
+    prog:function(m){return 'Module '+(m+1)+' van 6'},
+    modlbl:'Module',oflbl:'van',prev:'Vorige',next:'Volgende module',finish:'Bekijk mijn certificaat',
+    correct:'Goed.',wrong:'Niet helemaal.',unanswered:'Beantwoord de kennischeck om verder te gaan.',
+    miniCorrect:'✓ Goed.',miniWrong:'✗ Niet helemaal — ',
+    showAns:'Toon voorbeeldantwoord ↓',hideAns:'Verberg ↑',scenLabel:'Scenario',
+    ceye:'Training voltooid',ctitle:'Certificaat van Deelname',csub:'Certified by ECSential — Budtender Training',
+    cpresents:'Dit certificaat wordt uitgereikt aan',
+    ccourse:'heeft de ECSential Budtender Training (6 modules) succesvol afgerond',
+    csiglbl:'Opleider · ecsential-budtender.com',cprint:'Sla op / Print',crestart:'Opnieuw',
+    ctatitle:'Je bent ECSential Budtender Certified.',
+    ctasub:'Stuur klanten die meer willen weten naar ECSential voor gratis tools en een persoonlijk ECS-profiel.',
+    ctabtn:'Ga naar ECSential',
+    certMods:['Module 1: Het ECS begrijpen','Module 2: Cannabis & ECS-taal','Module 3: Dosering & toedieningsvormen','Module 4: De klant begrijpen','Module 5: Risico\'s & grenzen','Module 6: Bewust adviseren'],
+    clickToExplore:'Klik op een onderdeel om meer te leren',
+    wheelClick:'Klik op een segment om het terpeenprofiel te zien',
+    pbStep1:'Klantprofiel',pbStep2:'Doel',pbStep3:'Ervaring',pbResult:'Jouw advies',
+    pbBuild:'Bouw advies',pbProfiles:['Beginner','Ervaren gebruiker','Angstig','Neurodivergent (ADHD/autisme)','Chronische pijn','Slaaprpoblemen'],
+    pbGoals:['Slaap','Angst','Focus','Pijn','Ontspanning','Eetlust'],
+    pbExp:['Eerste keer','Soms','Regelmatig'],
+    dtreeLabel:'Beslisboom: mag ik dit adviseren?',
+    sliderLabel:'Start laag, ga langzaam — hoeveel ervaring heeft de klant?',
+    sliderNone:'Geen ervaring',sliderMuch:'Veel ervaring',
+  },
+  en:{navcert:'Certified',navcta:'Start training',eyebrow:'Professional training · coffeeshop staff',
+    h1em:'Certified',h1b:'by ECSential',h1sub:'Budtender Training — 6 modules',
+    hdesc:'You know THC, CBD and terpenes. Now learn the biology behind them. The complete training to become a certified ECSential Budtender.',
+    hbtn1:'Start training',hbtn2:'About ECSential',
+    hs1:'Modules',hs2:'Minutes',hs3:'Interactive tools',hs4:'Certificate',
+    whyEye:'Why this training',whyTitle:'The biology behind what you sell',
+    whySub:'9 out of 10 coffeeshop staff know THC and CBD but have never heard of the endocannabinoid system. After this training you can truly explain to customers what happens in their body.',
+    f1t:'Interactive ECS diagram',f1x:'Click on body parts and discover where CB1 and CB2 receptors are.',
+    f2t:'Terpene wheel',f2x:'Spin the wheel and learn each terpene profile.',
+    f3t:'Product builder',f3x:'Build advice for a customer profile and see if it checks out.',
+    f4t:'Risk decision tree',f4x:'Interactive decision tree: can I advise this?',
+    f5t:'Dosing & timeline',f5x:'Visual comparison of administration routes.',
+    f6t:'Certified',f6x:'After all 6 modules you receive the ECSential Budtender Certificate.',
+    modsEye:'The 6 modules',startEye:'Start here',startTitle:'Ready for your certificate?',
+    namelbl:'Your name for the certificate',nameph:'Enter your name here...',startbtn:'Start training →',
+    prog:function(m){return 'Module '+(m+1)+' of 6'},
+    modlbl:'Module',oflbl:'of',prev:'Previous',next:'Next module',finish:'View my certificate',
+    correct:'Correct.',wrong:'Not quite.',unanswered:'Answer the knowledge check to continue.',
+    miniCorrect:'✓ Correct.',miniWrong:'✗ Not quite — ',
+    showAns:'Show example answer ↓',hideAns:'Hide ↑',scenLabel:'Scenario',
+    ceye:'Training complete',ctitle:'Certificate of Completion',csub:'Certified by ECSential — Budtender Training',
+    cpresents:'This certificate is awarded to',
+    ccourse:'has successfully completed the ECSential Budtender Training (6 modules)',
+    csiglbl:'Training provider · ecsential-budtender.com',cprint:'Save / Print',crestart:'Start again',
+    ctatitle:'You are ECSential Budtender Certified.',
+    ctasub:'Direct customers who want to know more to ECSential for free tools and a personal ECS profile.',
+    ctabtn:'Go to ECSential',
+    certMods:['Module 1: Understanding the ECS','Module 2: Cannabis & ECS language','Module 3: Dosing & administration','Module 4: Understanding the customer','Module 5: Risks & boundaries','Module 6: Conscious advising'],
+    clickToExplore:'Click on a component to learn more',
+    wheelClick:'Click a segment to see the terpene profile',
+    pbStep1:'Customer profile',pbStep2:'Goal',pbStep3:'Experience',pbResult:'Your advice',
+    pbBuild:'Build advice',pbProfiles:['Beginner','Experienced user','Anxious','Neurodivergent (ADHD/autism)','Chronic pain','Sleep problems'],
+    pbGoals:['Sleep','Anxiety','Focus','Pain','Relaxation','Appetite'],
+    pbExp:['First time','Occasionally','Regularly'],
+    dtreeLabel:'Decision tree: can I advise this?',
+    sliderLabel:'Start low, go slow — how much experience does the customer have?',
+    sliderNone:'No experience',sliderMuch:'Lots of experience',
+  }
+};
+
+var MODS=[
+  {
+    nl:{name:'Het ECS: de biologie',short:'De fundering'},
+    en:{name:'The ECS: the biology',short:'The foundation'},
+    render:function(){return renderMod1();}
+  },
+  {
+    nl:{name:'Cannabis & ECS-taal',short:'Plant naar werking'},
+    en:{name:'Cannabis & ECS language',short:'Plant to action'},
+    render:function(){return renderMod2();}
+  },
+  {
+    nl:{name:'Dosering & toedieningsvormen',short:'Hoe en wanneer'},
+    en:{name:'Dosing & administration',short:'How and when'},
+    render:function(){return renderMod3();}
+  },
+  {
+    nl:{name:'De klant begrijpen',short:'Iedereen reageert anders'},
+    en:{name:'Understanding the customer',short:'Everyone reacts differently'},
+    render:function(){return renderMod4();}
+  },
+  {
+    nl:{name:'Risico\'s & grenzen',short:'Eerlijk en verantwoord'},
+    en:{name:'Risks & boundaries',short:'Honest and responsible'},
+    render:function(){return renderMod5();}
+  },
+  {
+    nl:{name:'Bewust adviseren',short:'De productbouwer'},
+    en:{name:'Conscious advising',short:'The product builder'},
+    render:function(){return renderMod6();}
+  }
+];
+
+/* ===================== MODULE RENDERERS ===================== */
+
+function renderMod1(){
+  var L=lang;
+  var ecsPoints={
+    brain:{nl:{title:'Hersenen & CB1',text:'CB1-receptoren zijn het meest geconcentreerd in de hersenen. Ze moduleren pijn, geheugen, stemming, coördinatie en eetlust. Dit is waarom THC, dat sterk bindt aan CB1, zulke brede effecten heeft op bewustzijn en waarneming.'},en:{title:'Brain & CB1',text:'CB1 receptors are most concentrated in the brain. They modulate pain, memory, mood, coordination and appetite. This is why THC, which binds strongly to CB1, has such broad effects on consciousness and perception.'}},
+    spine:{nl:{title:'Ruggenmerg & pijn',text:'CB1-receptoren in het ruggenmerg spelen een sleutelrol in pijnmodulatie. Signalen die vanuit het lichaam omhoog komen worden door het ECS gefilterd en gedempt. Dit is een van de mechanismen achter de pijnstillende werking van cannabis.'},en:{title:'Spinal cord & pain',text:'CB1 receptors in the spinal cord play a key role in pain modulation. Signals travelling up from the body are filtered and dampened by the ECS. This is one mechanism behind the pain-relieving effect of cannabis.'}},
+    immune:{nl:{title:'Immuunsysteem & CB2',text:'CB2-receptoren domineren in het immuunsysteem: milt, lymfeknopen, witte bloedcellen. Ze reguleren ontstekingsreacties. Dit is waarom CBD en CBG interessant zijn voor ontstekingsgerelateerde aandoeningen, zonder psychoactief effect.'},en:{title:'Immune system & CB2',text:'CB2 receptors dominate in the immune system: spleen, lymph nodes, white blood cells. They regulate inflammatory responses. This is why CBD and CBG are interesting for inflammation-related conditions, without psychoactive effect.'}},
+    gut:{nl:{title:'Darmen & enterisch systeem',text:'CB1-receptoren in de darm regelen motiliteit, visceraal gevoel en de darm-hersenverbinding. Dit verklaart de invloed van cannabis op eetlust, misselijkheid en stressgebonden darmproblemen. CNR1-genvarianten zijn geassocieerd met prikkelbare darm.'},en:{title:'Gut & enteric system',text:'CB1 receptors in the gut regulate motility, visceral sensation and the gut-brain connection. This explains cannabis effects on appetite, nausea and stress-related gut problems. CNR1 gene variants are associated with irritable bowel syndrome.'}}
+  };
+  var activePoint='brain';
+
+  var quizHtml=renderMiniQ('m1q1',
+    L==='nl'?'Wat is de primaire functie van het endocannabinoide systeem?':'What is the primary function of the endocannabinoid system?',
+    L==='nl'?['Psychoactieve effecten produceren','Homeostase bewaren: balans in het lichaam','Het immuunsysteem activeren bij infectie','Dopamine vrijgeven bij beloning']:['Producing psychoactive effects','Maintaining homeostasis: balance in the body','Activating the immune system at infection','Releasing dopamine during reward'],
+    1,
+    L==='nl'?'Precies. Het ECS is een universeel balanssysteem. Cannabis werkt erop, maar het systeem bestaat onafhankelijk daarvan.':'Exactly. The ECS is a universal balancing system. Cannabis works on it, but the system exists independently.',
+    L==='nl'?'het ECS is een balanssysteem (homeostase) en bestaat in elk levend wezen met een zenuwstelsel.':'the ECS is a balancing system (homeostasis) present in every creature with a nervous system.'
+  );
+
+  return '<div class="mod-hd"><div class="mod-tag">'+LANG[L].modlbl+' 1 '+LANG[L].oflbl+' 6</div><div class="mod-title">'+MODS[0][L].name+'</div><div class="mod-sub">'+MODS[0][L].short+'</div></div>'+
+    '<p class="body-p">'+(L==='nl'?'Je verkoopt elke dag producten die werken op een systeem in het menselijk lichaam dat niet op de verpakking staat, niet in opleidingen wordt uitgelegd, en dat de meeste artsen nog nooit hebben bestudeerd. Het heet het endocannabinoide systeem, het ECS. Het is ouder dan de mensheid zelf.':'Every day you sell products that work on a system in the human body that is not on the packaging, not taught in training, and that most doctors have never studied. It is called the endocannabinoid system, the ECS. It is older than humanity itself.')+'</p>'+
+    '<div class="callout">'+(L==='nl'?'Het ECS is niet ontdekt dankzij medicinale interesse. Het werd gevonden in de jaren negentig omdat onderzoekers probeerden te begrijpen waarom cannabis werkt. Wat ze vonden veranderde alles: het lichaam heeft zijn eigen systeem dat op precies dezelfde receptoren werkt.':'The ECS was not discovered due to medicinal interest. It was found in the 1990s because researchers were trying to understand why cannabis works. What they found changed everything: the body has its own system that works on precisely the same receptors.')+'</div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'Interactief ECS-diagram — klik om te verkennen':'Interactive ECS diagram — click to explore')+'</div>'+
+    '<div class="ecs-diagram">'+
+    '<div class="ecs-diagram-title" id="ecs-hint">'+LANG[L].clickToExplore+'</div>'+
+    '<div class="ecs-svg-wrap">'+
+    '<svg viewBox="0 0 300 400" width="100%" style="max-height:380px;cursor:pointer">'+
+      '<ellipse cx="150" cy="45" rx="45" ry="35" fill="#1c2847" stroke="rgba(232,147,26,0.3)" stroke-width="1.5" onclick="selectEcsPart(\'brain\')" style="cursor:pointer;transition:fill .2s" id="ecspart-brain"/>'+
+      '<text x="150" y="48" text-anchor="middle" font-size="11" fill="#e8931a" font-family="Syne,sans-serif" pointer-events="none">Hersenen</text>'+
+      '<rect x="120" y="80" width="60" height="100" rx="8" fill="#1c2847" stroke="rgba(232,147,26,0.3)" stroke-width="1.5" onclick="selectEcsPart(\'spine\')" style="cursor:pointer" id="ecspart-spine"/>'+
+      '<text x="150" y="133" text-anchor="middle" font-size="10" fill="#a09880" font-family="Syne,sans-serif" pointer-events="none">Ruggenmerg</text>'+
+      '<ellipse cx="150" cy="230" rx="55" ry="65" fill="#1c2847" stroke="rgba(232,147,26,0.2)" stroke-width="1" />'+
+      '<ellipse cx="150" cy="220" rx="32" ry="28" fill="#151e35" stroke="rgba(45,106,79,0.4)" stroke-width="1.5" onclick="selectEcsPart(\'immune\')" style="cursor:pointer" id="ecspart-immune"/>'+
+      '<text x="150" y="215" text-anchor="middle" font-size="9" fill="#52b788" font-family="Syne,sans-serif" pointer-events="none">Immuun</text>'+
+      '<text x="150" y="228" text-anchor="middle" font-size="9" fill="#52b788" font-family="Syne,sans-serif" pointer-events="none">systeem</text>'+
+      '<ellipse cx="150" cy="300" rx="38" ry="25" fill="#151e35" stroke="rgba(45,106,79,0.35)" stroke-width="1.5" onclick="selectEcsPart(\'gut\')" style="cursor:pointer" id="ecspart-gut"/>'+
+      '<text x="150" y="303" text-anchor="middle" font-size="10" fill="#52b788" font-family="Syne,sans-serif" pointer-events="none">Darmen</text>'+
+      '<line x1="150" y1="80" x2="150" y2="130" stroke="rgba(232,147,26,0.3)" stroke-width="1"/>'+
+      '<line x1="150" y1="180" x2="150" y2="192" stroke="rgba(232,147,26,0.2)" stroke-width="1"/>'+
+      '<text x="150" y="370" text-anchor="middle" font-size="9" fill="#5a5040" font-family="Syne,sans-serif">CB1 = hersenen/zenuwstelsel · CB2 = immuunsysteem</text>'+
+    '</svg>'+
+    '</div>'+
+    '<div class="ecs-info-panel" id="ecs-info-panel">'+
+    '<div class="ecs-info-title" id="ecs-info-title">'+(L==='nl'?'Klik op een onderdeel hierboven':'Click a part above')+'</div>'+
+    '<div id="ecs-info-text" style="font-size:.82rem;color:var(--text2);line-height:1.6">'+(L==='nl'?'Het ECS bestaat in hersenen, ruggenmerg, immuunsysteem en darmen. Elk gebied heeft eigen receptoren en functies.':'The ECS exists in the brain, spinal cord, immune system and gut. Each area has its own receptors and functions.')+'</div>'+
+    '</div></div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'De drie bouwstenen':'The three building blocks')+'</div>'+
+    '<div class="igrid">'+
+    '<div class="icard"><div class="icard-ico">🔒</div><div class="icard-title">'+(L==='nl'?'Receptoren: CB1 en CB2':'Receptors: CB1 and CB2')+'</div><div class="icard-text">'+(L==='nl'?'CB1 in hersenen en zenuwstelsel. CB2 in immuunsysteem. Denk aan sloten: ze wachten op het juiste signaal.':'CB1 in brain and nervous system. CB2 in immune system. Think of them as locks: they wait for the right signal.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">🔑</div><div class="icard-title">'+(L==='nl'?'Endocannabinoiden: AEA & 2-AG':'Endocannabinoids: AEA & 2-AG')+'</div><div class="icard-text">'+(L==='nl'?'Anandamide en 2-AG zijn de sleutels die jouw lichaam zelf aanmaakt, precies wanneer het ze nodig heeft. Anandamide = gelukzaligheid in het Sanskriet.':'Anandamide and 2-AG are the keys your body produces itself, exactly when it needs them. Anandamide = bliss in Sanskrit.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">✂️</div><div class="icard-title">'+(L==='nl'?'Enzymen: FAAH en MAGL':'Enzymes: FAAH and MAGL')+'</div><div class="icard-text">'+(L==='nl'?'FAAH breekt anandamide af. MAGL breekt 2-AG af. CBD remt FAAH, waardoor anandamide langer actief blijft. Dit is het biologische mechanisme achter het kalmerend effect van CBD.':'FAAH breaks down anandamide. MAGL breaks down 2-AG. CBD inhibits FAAH, keeping anandamide active longer. This is the biological mechanism behind CBD\'s calming effect.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">⚖️</div><div class="icard-title">'+(L==='nl'?'Het doel: homeostase':'The goal: homeostasis')+'</div><div class="icard-text">'+(L==='nl'?'Het ECS heeft één doel: balans bewaren. Pijn, slaap, stemming, eetlust, angst, immuunfunctie. Het is het evenwichtssysteem van het lichaam.':'The ECS has one goal: maintain balance. Pain, sleep, mood, appetite, anxiety, immune function. It is the body\'s balancing system.')+'</div></div>'+
+    '</div>'+
+
+    quizHtml+
+    renderFinalQ(0);
+
+  function selectEcsPart(part){
+    document.querySelectorAll('[id^="ecspart-"]').forEach(function(el){
+      el.setAttribute('stroke','rgba(232,147,26,0.3)');
+      el.setAttribute('stroke-width','1.5');
+    });
+    var el=document.getElementById('ecspart-'+part);
+    if(el){el.setAttribute('stroke','var(--amb)');el.setAttribute('stroke-width','2.5');}
+    var d=ecsPoints[part][L];
+    document.getElementById('ecs-info-title').textContent=d.title;
+    document.getElementById('ecs-info-text').textContent=d.text;
+  }
+  window.selectEcsPart=selectEcsPart;
+}
+
+function renderMod2(){
+  var L=lang;
+  var terpenes=[
+    {name_nl:'Limoneen',name_en:'Limonene',found_nl:'Citrus, sinaasappel, citroen',found_en:'Citrus, orange, lemon',effect_nl:'Anxiolytisch en stemming verhogend. Werkt via serotonine-receptoren en het ECS. Geschikt bij angst, stress en depressieve gevoelens.',effect_en:'Anxiolytic and mood-elevating. Works via serotonin receptors and the ECS. Suitable for anxiety, stress and depressive feelings.',ecs_nl:'Moduleert 5-HT2A serotonine receptor. Verhoogt anandamide indirect.',ecs_en:'Modulates 5-HT2A serotonin receptor. Indirectly increases anandamide.',color:'#d4a017',angle:0},
+    {name_nl:'Myrceen',name_en:'Myrcene',found_nl:'Mango, hop, tijm',found_en:'Mango, hops, thyme',effect_nl:'Sederend en spierontspannend. Maakt de bloed-hersenbarriere doorlaatbaarder voor THC. Verantwoordelijk voor het "couch lock" effect bij hoge concentraties.',effect_en:'Sedating and muscle-relaxing. Makes the blood-brain barrier more permeable to THC. Responsible for "couch lock" at high concentrations.',ecs_nl:'Versterkt CB1-activatie via verhoogde membraanpermeabiliteit.',ecs_en:'Enhances CB1 activation via increased membrane permeability.',color:'#795548',angle:51},
+    {name_nl:'Pineen',name_en:'Pinene',found_nl:'Den, rozemarijn, basilicum',found_en:'Pine, rosemary, basil',effect_nl:'Alerterend en focusverhogend. Remt acetylcholinesterase, wat geheugenverlies door THC kan tegengaan. Bronchiodilatator.',effect_en:'Alerting and focus-enhancing. Inhibits acetylcholinesterase, which can counteract THC memory impairment. Bronchodilator.',ecs_nl:'Indirecte modulatie via acetylcholinerg systeem. Counteract THC-CB1 geheugensuppressie.',ecs_en:'Indirect modulation via cholinergic system. Counteracts THC-CB1 memory suppression.',color:'#2e7d32',angle:102},
+    {name_nl:'Linalool',name_en:'Linalool',found_nl:'Lavendel, koriander',found_en:'Lavender, coriander',effect_nl:'Sterk anxiolytisch en kalmerend zonder sedatie. Moduleert GABA-receptoren, wat spanning en angst vermindert. Een van de meest onderzochte terpenen.',effect_en:'Strongly anxiolytic and calming without sedation. Modulates GABA receptors, reducing tension and anxiety. One of the most researched terpenes.',ecs_nl:'GABA-A receptor modulatie. Verlaagt cortisolniveaus en FAAH-activiteit.',ecs_en:'GABA-A receptor modulation. Lowers cortisol levels and FAAH activity.',color:'#5c6bc0',angle:153},
+    {name_nl:'Beta-caryofylleen',name_en:'Beta-caryophyllene',found_nl:'Zwarte peper, kruidnagel',found_en:'Black pepper, cloves',effect_nl:'De enige terpeen die direct bindt aan CB2-receptoren. Anti-inflammatoir zonder psychoactief effect. Uniek in de plantenkunde.',effect_en:'The only terpene that directly binds CB2 receptors. Anti-inflammatory without psychoactive effect. Unique in botanical science.',ecs_nl:'Directe CB2-agonist. Functioneert als cannabinoide naast als terpeen.',ecs_en:'Direct CB2 agonist. Functions as a cannabinoid as well as a terpene.',color:'#bf360c',angle:204},
+    {name_nl:'Terpinolene',name_en:'Terpinolene',found_nl:'Appel, thee, salie',found_en:'Apple, tea, sage',effect_nl:'Licht sederend en antioxidant. Minder intensief dan myrceen. Vaak gevonden in sativa-dominante soorten. Bijdraagt aan het entourage-effect.',effect_en:'Mildly sedating and antioxidant. Less intense than myrcene. Often found in sativa-dominant strains. Contributes to the entourage effect.',ecs_nl:'Werkt via oxidatieve stress reductie. Indirecte ECS-ondersteuning.',ecs_en:'Works via oxidative stress reduction. Indirect ECS support.',color:'#00838f',angle:255},
+    {name_nl:'Ocimeen',name_en:'Ocimene',found_nl:'Munt, peterselie, orchideeën',found_en:'Mint, parsley, orchids',effect_nl:'Antiviraal, anti-inflammatoir en licht euforisch. Minder bestudeerd maar interessant profiel. Voorkomt ook in sommige fruitige rassen.',effect_en:'Antiviral, anti-inflammatory and mildly euphoric. Less studied but interesting profile. Also found in some fruity strains.',ecs_nl:'Mogelijk TRPV1-modulatie. Onderzoek lopend.',ecs_en:'Possible TRPV1 modulation. Research ongoing.',color:'#6a1b9a',angle:306},
+  ];
+
+  var cx=120,cy=120,r=85,rs=30;
+  var segments=terpenes.map(function(t,i){
+    var a0=(t.angle-25)*Math.PI/180, a1=(t.angle+25)*Math.PI/180;
+    var x1=cx+r*Math.cos(a0),y1=cy+r*Math.sin(a0);
+    var x2=cx+r*Math.cos(a1),y2=cy+r*Math.sin(a1);
+    var x3=cx+rs*Math.cos(a1),y3=cy+rs*Math.sin(a1);
+    var x4=cx+rs*Math.cos(a0),y4=cy+rs*Math.sin(a0);
+    return '<path d="M '+x4+' '+y4+' L '+x1+' '+y1+' A '+r+' '+r+' 0 0 1 '+x2+' '+y2+' L '+x3+' '+y3+' A '+rs+' '+rs+' 0 0 0 '+x4+' '+y4+' Z" fill="'+t.color+'" fill-opacity="0.7" stroke="'+t.color+'" stroke-width="0.5" style="cursor:pointer;transition:fill-opacity .2s" id="tseg-'+i+'" onclick="selectTerp('+i+')" />';
+  }).join('');
+  var labels=terpenes.map(function(t,i){
+    var a=t.angle*Math.PI/180;
+    var lx=cx+(r+18)*Math.cos(a), ly=cy+(r+18)*Math.sin(a);
+    var name=L==='nl'?t.name_nl:t.name_en;
+    var short=name.length>8?name.substring(0,7)+'..':name;
+    return '<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="7.5" fill="#a09880" font-family="Syne,sans-serif" pointer-events="none" dominant-baseline="central">'+short+'</text>';
+  }).join('');
+
+  var molData={
+    ana:{nl:{title:'Anandamide (AEA)',text:'Jouw eigen endocannabinoide. Aangemaakt in het lichaam op aanvraag. Bindt aan CB1 met matige affiniteit. Vernoemd naar ananda, het Sanskrietwoord voor gelukzaligheid. FAAH breekt het snel af, wat verklaart waarom de effecten kort duren.'},en:{title:'Anandamide (AEA)',text:'Your own endocannabinoid. Produced in the body on demand. Binds to CB1 with moderate affinity. Named after ananda, the Sanskrit word for bliss. FAAH breaks it down quickly, which explains why effects are short-lived.'},col:'#52b788'},
+    thc:{nl:{title:'THC (Tetrahydrocannabinol)',text:'Fytocannabinoide uit de plant. Structureel vergelijkbaar met anandamide maar bindt sterker en langer aan CB1. Dit verklaart de intensere en langduriger psychoactieve effecten. FAAH breekt THC niet af, vandaar de langere werking.'},en:{title:'THC (Tetrahydrocannabinol)',text:'Phytocannabinoid from the plant. Structurally similar to anandamide but binds stronger and longer to CB1. This explains the more intense and longer-lasting psychoactive effects. FAAH does not break down THC, hence the longer duration.'},col:'#e8931a'},
+    cbd:{nl:{title:'CBD (Cannabidiol)',text:'Remt FAAH waardoor anandamide langer actief blijft. Bindt niet direct aan CB1/CB2 maar moduleert via meerdere andere receptoren (5-HT1A, TRPV1, GPR55). Anti-inflammatoir, anxiolytisch en neuroprotectief.'},en:{title:'CBD (Cannabidiol)',text:'Inhibits FAAH allowing anandamide to remain active longer. Does not directly bind CB1/CB2 but modulates via multiple other receptors (5-HT1A, TRPV1, GPR55). Anti-inflammatory, anxiolytic and neuroprotective.'},col:'#a0c4ff'},
+  };
+  var activeMol='ana';
+
+  var molSvgs={
+    ana:'<svg viewBox="0 0 80 60" width="70" height="52"><circle cx="20" cy="30" r="8" fill="#52b788" opacity=".7"/><circle cx="40" cy="20" r="6" fill="#52b788" opacity=".5"/><circle cx="55" cy="30" r="5" fill="#52b788" opacity=".4"/><circle cx="65" cy="22" r="4" fill="#52b788" opacity=".3"/><line x1="28" y1="30" x2="34" y2="22" stroke="#52b788" stroke-width="1.5" opacity=".5"/><line x1="46" y1="22" x2="50" y2="28" stroke="#52b788" stroke-width="1.5" opacity=".4"/><line x1="60" y1="28" x2="62" y2="24" stroke="#52b788" stroke-width="1" opacity=".3"/></svg>',
+    thc:'<svg viewBox="0 0 80 60" width="70" height="52"><polygon points="20,30 30,15 45,15 55,30 45,45 30,45" fill="none" stroke="#e8931a" stroke-width="1.5" opacity=".8"/><circle cx="20" cy="30" r="5" fill="#e8931a" opacity=".6"/><circle cx="55" cy="30" r="5" fill="#e8931a" opacity=".6"/><circle cx="37.5" cy="15" r="4" fill="#e8931a" opacity=".5"/><circle cx="37.5" cy="45" r="4" fill="#e8931a" opacity=".5"/><line x1="55" y1="30" x2="70" y2="25" stroke="#e8931a" stroke-width="1" opacity=".4"/><circle cx="72" cy="24" r="3" fill="#e8931a" opacity=".4"/></svg>',
+    cbd:'<svg viewBox="0 0 80 60" width="70" height="52"><rect x="15" y="20" width="20" height="20" rx="4" fill="none" stroke="#a0c4ff" stroke-width="1.5" opacity=".7"/><rect x="45" y="20" width="20" height="20" rx="4" fill="none" stroke="#a0c4ff" stroke-width="1.5" opacity=".7"/><line x1="35" y1="30" x2="45" y2="30" stroke="#a0c4ff" stroke-width="1.5" opacity=".7"/><circle cx="8" cy="30" r="4" fill="#a0c4ff" opacity=".5"/><line x1="12" y1="30" x2="15" y2="30" stroke="#a0c4ff" stroke-width="1" opacity=".5"/><circle cx="72" cy="30" r="4" fill="#a0c4ff" opacity=".5"/><line x1="65" y1="30" x2="68" y2="30" stroke="#a0c4ff" stroke-width="1" opacity=".5"/></svg>',
+  };
+
+  var quizHtml=renderMiniQ('m2q1',
+    L==='nl'?'Welke terpeen is de enige die direct bindt aan CB2-receptoren?':'Which terpene is the only one to directly bind CB2 receptors?',
+    L==='nl'?['Limoneen','Myrceen','Linalool','Beta-caryofylleen']:['Limonene','Myrcene','Linalool','Beta-caryophyllene'],
+    3,
+    L==='nl'?'Goed. Beta-caryofylleen is wetenschappelijk uniek als enige terpeen met directe CB2-binding. Het functioneert daarmee als cannabinoide.':'Correct. Beta-caryophyllene is scientifically unique as the only terpene with direct CB2 binding. It thereby functions as a cannabinoid.',
+    L==='nl'?'beta-caryofylleen bindt direct aan CB2 en is daarmee de enige terpeen die ook als cannabinoide functioneert.':'beta-caryophyllene directly binds CB2 and is thus the only terpene that also functions as a cannabinoid.'
+  );
+
+  var html='<div class="mod-hd"><div class="mod-tag">'+LANG[L].modlbl+' 2 '+LANG[L].oflbl+' 6</div><div class="mod-title">'+MODS[1][L].name+'</div><div class="mod-sub">'+MODS[1][L].short+'</div></div>'+
+    '<p class="body-p">'+(L==='nl'?'Je kent de namen al. THC, CBD, indica, sativa, terpenen. Maar wat doen ze precies in het ECS? In deze module koppel je wat je al weet aan de biologische werkelijkheid. Na deze module kun je producten niet alleen beschrijven maar ook echt uitleggen.':'You already know the names. THC, CBD, indica, sativa, terpenes. But what exactly do they do in the ECS? In this module you connect what you know to biological reality. After this module you can not only describe products but truly explain them.')+'</p>'+
+    '<div class="callout">'+(L==='nl'?'Indica en sativa zijn botanische categorieën die iets zeggen over de plant, niet alles over het effect. Het effect wordt bepaald door de combinatie van cannabinoiden en terpenen, en door het ECS van de gebruiker.':'Indica and sativa are botanical categories that say something about the plant, not everything about the effect. Effect is determined by the combination of cannabinoids and terpenes, and by the user\'s ECS.')+'</div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'Molecuulvergelijking — klik om te vergelijken':'Molecule comparison — click to compare')+'</div>'+
+    '<div class="mol-compare">'+
+    '<div class="mol-card active" id="molcard-ana" onclick="selectMol(\'ana\')">'+molSvgs.ana+'<div class="mol-name">Anandamide</div><div class="mol-sub">'+( L==='nl'?'Lichaamseigen':'Body-produced')+'</div></div>'+
+    '<div class="mol-card" id="molcard-thc" onclick="selectMol(\'thc\')">'+molSvgs.thc+'<div class="mol-name">THC</div><div class="mol-sub">'+( L==='nl'?'Uit de plant':'From the plant')+'</div></div>'+
+    '<div class="mol-card" id="molcard-cbd" onclick="selectMol(\'cbd\')">'+molSvgs.cbd+'<div class="mol-name">CBD</div><div class="mol-sub">'+( L==='nl'?'Uit de plant':'From the plant')+'</div></div>'+
+    '</div>'+
+    '<div class="mol-detail visible" id="mol-detail-panel"><div class="mol-detail-title" id="mol-detail-title">'+molData.ana[L].title+'</div><div id="mol-detail-text">'+molData.ana[L].text+'</div></div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'Terpeenwiel — klik een segment':'Terpene wheel — click a segment')+'</div>'+
+    '<div class="terp-wheel-wrap">'+
+    '<div class="terp-wheel-title">'+LANG[L].wheelClick+'</div>'+
+    '<svg viewBox="0 0 240 240" width="100%" style="max-width:240px;cursor:pointer">'+segments+labels+'<circle cx="'+cx+'" cy="'+cy+'" r="'+rs+'" fill="var(--night)" stroke="var(--border)" stroke-width="1"/><text x="'+cx+'" y="'+(cy-5)+'" text-anchor="middle" font-size="8" fill="var(--amb)" font-family="Syne,sans-serif">ECS</text><text x="'+cx+'" y="'+(cy+7)+'" text-anchor="middle" font-size="7" fill="var(--text3)" font-family="Syne,sans-serif">terpenen</text></svg>'+
+    '<div class="terp-info" id="terp-info"><div class="terp-info-name">'+(L==='nl'?'Klik een segment om meer te leren':'Click a segment to learn more')+'</div></div>'+
+    '</div>'+
+
+    quizHtml+
+    renderFinalQ(1);
+
+  window.selectMol=function(key){
+    document.querySelectorAll('.mol-card').forEach(function(c){c.classList.remove('active')});
+    document.getElementById('molcard-'+key).classList.add('active');
+    document.getElementById('mol-detail-title').textContent=molData[key][L].title;
+    document.getElementById('mol-detail-text').textContent=molData[key][L].text;
+    document.getElementById('mol-detail-panel').style.borderLeft='3px solid '+molData[key].col;
+  };
+  window.selectTerp=function(i){
+    var t=terpenes[i];
+    document.querySelectorAll('[id^="tseg-"]').forEach(function(el){el.setAttribute('fill-opacity','0.7')});
+    document.getElementById('tseg-'+i).setAttribute('fill-opacity','1');
+    var name=L==='nl'?t.name_nl:t.name_en;
+    var found=L==='nl'?t.found_nl:t.found_en;
+    var effect=L==='nl'?t.effect_nl:t.effect_en;
+    var ecs=L==='nl'?t.ecs_nl:t.ecs_en;
+    document.getElementById('terp-info').innerHTML='<div class="terp-info-name" style="color:'+t.color+'">'+name+'</div>'+
+      '<div class="terp-info-found">'+found+'</div>'+
+      '<div class="terp-info-effect">'+effect+'</div>'+
+      '<div class="terp-info-ecs">ECS: '+ecs+'</div>';
+  };
+
+  return html;
+}
+
+function renderMod3(){
+  var L=lang;
+  var quizHtml=renderMiniQ('m3q1',
+    L==='nl'?'Een klant neemt een eetbaar. Wanneer kan hij het sterkste effect verwachten?':'A customer takes an edible. When can they expect the strongest effect?',
+    L==='nl'?['Binnen 5 minuten','Na 15 tot 30 minuten','Na 2 tot 3 uur','Na 6 uur']:['Within 5 minutes','After 15 to 30 minutes','After 2 to 3 hours','After 6 hours'],
+    2,
+    L==='nl'?'Goed. Orale inname via de lever duurt 30-90 minuten om het bloed te bereiken en heeft het maximale effect na 2-3 uur.':'Correct. Oral ingestion via the liver takes 30-90 minutes to reach the blood with peak effect after 2-3 hours.',
+    L==='nl'?'orale inname heeft een werkingsonset van 30-90 minuten en piekeffect na 2-3 uur.':'oral ingestion has an onset of 30-90 minutes and peak effect after 2-3 hours.'
+  );
+
+  return '<div class="mod-hd"><div class="mod-tag">'+LANG[L].modlbl+' 3 '+LANG[L].oflbl+' 6</div><div class="mod-title">'+MODS[2][L].name+'</div><div class="mod-sub">'+MODS[2][L].short+'</div></div>'+
+    '<p class="body-p">'+(L==='nl'?'Hoe cannabis wordt ingenomen bepaalt hoe snel en hoe intens het effect is. Dit is een van de meest praktische dingen die je als budtender moet weten. Veel negatieve ervaringen ontstaan omdat mensen de werkingstijden niet kennen.':'How cannabis is consumed determines how quickly and how intensely the effect occurs. This is one of the most practical things to know as a budtender. Many negative experiences arise because people do not know the onset times.')+'</p>'+
+    '<div class="callout">'+(L==='nl'?'"Ik voel niets, ik neem nog een stukje." Dit is de meest gemaakte fout bij eetbare cannabis. Het effect treedt pas op na 30 tot 90 minuten. Wacht altijd minimaal twee uur voordat je een tweede dosis neemt.':'"I feel nothing, I\'ll take another piece." This is the most common mistake with edible cannabis. The effect only occurs after 30 to 90 minutes. Always wait at least two hours before taking a second dose.')+'</div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'Toedieningsvormen vergeleken':'Administration routes compared')+'</div>'+
+    '<div class="dose-compare">'+
+    '<div class="dose-card"><div class="dose-header inhale">'+(L==='nl'?'🫧 Inhalatie':'🫧 Inhalation')+'</div><div class="dose-body">'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Onset':'Onset')+'</span><span class="dose-val">&lt; 5 min</span></div>'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Piekeffect':'Peak')+'</span><span class="dose-val">&lt; 15 min</span></div>'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Duur':'Duration')+'</span><span class="dose-val">3-4 uur</span></div>'+
+    '<div class="dose-row"><span class="dose-key">Biobeschikbaarheid</span><span class="dose-val">15-25%</span></div>'+
+    '</div></div>'+
+    '<div class="dose-card"><div class="dose-header oral">'+(L==='nl'?'🍫 Oraal':'🍫 Oral')+'</div><div class="dose-body">'+
+    '<div class="dose-row"><span class="dose-key">Onset</span><span class="dose-val">30-90 min</span></div>'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Piekeffect':'Peak')+'</span><span class="dose-val">2-3 uur</span></div>'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Duur':'Duration')+'</span><span class="dose-val">4-8 uur</span></div>'+
+    '<div class="dose-row"><span class="dose-key">Biobeschikbaarheid</span><span class="dose-val">4-20%</span></div>'+
+    '</div></div>'+
+    '<div class="dose-card"><div class="dose-header sublingual">'+(L==='nl'?'💧 Sublinguaal':'💧 Sublingual')+'</div><div class="dose-body">'+
+    '<div class="dose-row"><span class="dose-key">Onset</span><span class="dose-val">15-45 min</span></div>'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Piekeffect':'Peak')+'</span><span class="dose-val">1-2 uur</span></div>'+
+    '<div class="dose-row"><span class="dose-key">'+(L==='nl'?'Duur':'Duration')+'</span><span class="dose-val">4-6 uur</span></div>'+
+    '<div class="dose-row"><span class="dose-key">Biobeschikbaarheid</span><span class="dose-val">20-35%</span></div>'+
+    '</div></div>'+
+    '</div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'Visuele tijdlijn':'Visual timeline')+'</div>'+
+    '<div class="dose-timeline">'+
+    '<div class="dtl-label">'+(L==='nl'?'Relatieve werkingsduur (schaal: 0-8 uur)':'Relative duration of action (scale: 0-8 hours)')+'</div>'+
+    '<div class="dtl-row"><span class="dtl-name">'+(L==='nl'?'Inhalatie':'Inhalation')+'</span><div class="dtl-bar-wrap"><div class="dtl-bar inhale" style="width:45%;left:2%"></div></div><span class="dtl-time">3-4 uur</span></div>'+
+    '<div class="dtl-row"><span class="dtl-name">'+(L==='nl'?'Sublinguaal':'Sublingual')+'</span><div class="dtl-bar-wrap"><div class="dtl-bar sub" style="width:55%;left:10%"></div></div><span class="dtl-time">4-6 uur</span></div>'+
+    '<div class="dtl-row"><span class="dtl-name">'+(L==='nl'?'Oraal':'Oral')+'</span><div class="dtl-bar-wrap"><div class="dtl-bar oral" style="width:65%;left:20%"></div></div><span class="dtl-time">4-8 uur</span></div>'+
+    '</div>'+
+
+    '<div class="sec-lbl">'+(L==='nl'?'Start laag, ga langzaam — interactief':'Start low, go slow — interactive')+'</div>'+
+    '<div class="dose-slider-wrap">'+
+    '<div class="dose-sl-label">'+LANG[L].sliderLabel+'</div>'+
+    '<div class="dose-sl-row">'+
+    '<span style="font-size:.72rem;color:var(--text3)">'+LANG[L].sliderNone+'</span>'+
+    '<input class="dose-sl" type="range" min="0" max="4" value="0" step="1" id="exp-slider" oninput="updateDoseAdvice(this.value)">'+
+    '<span style="font-size:.72rem;color:var(--text3)">'+LANG[L].sliderMuch+'</span>'+
+    '</div>'+
+    '<div class="dose-sl-advice" id="dose-advice"></div>'+
+    '</div>'+
+
+    quizHtml+
+    renderFinalQ(2);
+
+  setTimeout(function(){updateDoseAdvice(0);},50);
+
+  window.updateDoseAdvice=function(val){
+    var el=document.getElementById('dose-advice');
+    if(!el) return;
+    var v=parseInt(val);
+    var advice=[
+      L==='nl'?'Eerste keer: begin met één trekje of micro-dosis. Wacht 15 minuten. Beoordeel dan. Geen eetbare cannabis bij een eerste keer.':'First time: start with one puff or micro-dose. Wait 15 minutes. Then assess. No edibles for a first time.',
+      L==='nl'?'Weinig ervaring: lage dosis, bekende omgeving, geen alcohol erbij. Één product tegelijk testen.':'Little experience: low dose, familiar environment, no alcohol. Test one product at a time.',
+      L==='nl'?'Enige ervaring: je weet wat je prettig vindt. Varieer voorzichtig met terpenen voor andere effectprofielen.':'Some experience: you know what you enjoy. Carefully vary terpenes for different effect profiles.',
+      L==='nl'?'Regelmatige gebruiker: tolerantie-opbouw is reëel. Overweeg periodiek te stoppen om gevoeligheid te herstellen.':'Regular user: tolerance build-up is real. Consider periodic breaks to restore sensitivity.',
+      L==='nl'?'Ervaren gebruiker: je kent je systeem. Let op bij nieuwe producten of concentraten, de sterkte kan sterk verschillen.':'Experienced user: you know your system. Be careful with new products or concentrates, potency can vary significantly.',
+    ];
+    el.textContent=advice[v];
+  };
+
+  return '';
+}
+
+function renderMod4(){
+  var L=lang;
+  var scenarios=[
+    {q_nl:'Klant: "Ik gebruik antidepressiva en wil iets voor slaap."',a_nl:'Cannabis wordt afgebroken via dezelfde leverenzymen (CYP2C9/CYP3A4) als veel antidepressiva. Dit kan de concentratie van medicijnen in het bloed verhogen of verlagen. Verwijs altijd door naar arts of apotheker. Je kunt uitleggen hoe CBD en slaap biologisch samenhangen, maar combinatie-advies met medicatie is buiten jouw deskundigheidsterrein.',
+     q_en:'Customer: "I use antidepressants and want something for sleep."',a_en:'Cannabis is broken down via the same liver enzymes (CYP2C9/CYP3A4) as many antidepressants. This can raise or lower medication concentrations in the blood. Always refer to a doctor or pharmacist. You can explain how CBD and sleep are biologically connected, but combination advice with medication is outside your expertise.'},
+    {q_nl:'Klant: "Ik heb ADHD en wil iets wat me helpt focussen."',a_nl:'Bij ADHD is het dopamine-ECS systeem anders geconfigureerd. CB1-receptoren op dopaminerge neuronen in de prefrontale cortex zijn anders actief. Sommige ADHD-ers ervaren verbetering bij lage doses, anderen juist meer afleiding. Begin laag, ga langzaam. Lage THC met CBD als buffer, liever dan puur THC. Pineen als terpeen kan helpen bij focus. Geef de klant regie door het mechanisme uit te leggen.',
+     q_en:'Customer: "I have ADHD and want something to help me focus."',a_en:'In ADHD the dopamine-ECS system is differently configured. CB1 receptors on dopaminergic neurons in the prefrontal cortex are differently active. Some ADHD people experience improvement at low doses, others more distraction. Start low, go slow. Low THC with CBD as a buffer rather than pure THC. Pinene as a terpene can help with focus. Give the customer agency by explaining the mechanism.'},
+    {q_nl:'Klant: "De vorige keer werd ik heel angstig. Wat doe ik fout?"',a_nl:'Niets fout. THC activeert bij hoge doses via CB1 ook het angstcircuit in de basolaterale amygdala. Dit is biologisch, geen gebruikersfout. CBD moduleert dit effect door FAAH te remmen en zo meer anandamide beschikbaar te maken. Adviseer een product met hogere CBD-ratio, lagere THC, en terpenen zoals limoneen of linalool voor anxiolytisch effect. Leg uit dat de vulling van het ECS van de gebruiker meespeelt.',
+     q_en:'Customer: "Last time I got really anxious. What am I doing wrong?"',a_en:'Nothing wrong. At high doses THC also activates the anxiety circuit in the basolateral amygdala via CB1. Biological, not user error. CBD modulates this by inhibiting FAAH and making more anandamide available. Recommend a product with higher CBD ratio, lower THC, and terpenes like limonene or linalool for anxiolytic effect. Explain that the user\'s ECS state is a factor.'},
+  ];
+
+  var quizHtml=renderMiniQ('m4q1',
+    L==='nl'?'Waarom reageert iemand met chronische stress anders op cannabis?':'Why does someone with chronic stress react differently to cannabis?',
+    L==='nl'?['Ze gebruiken te hoge doses','Het ECS is al overbelast door de HPA-as, waardoor de buffer kleiner is','CBD werkt niet bij gestresste mensen','Sativa heeft bij hen een ander effect']:['They use too high doses','The ECS is already overloaded by the HPA axis, making the buffer smaller','CBD does not work in stressed people','Sativa has a different effect for them'],
+    1,
+    L==='nl'?'Goed. Chronische stress activeert de HPA-as en put het ECS-buffersysteem uit. Dit maakt mensen gevoeliger voor de effecten van cannabis.':'Correct. Chronic stress activates the HPA axis and depletes the ECS buffer system. This makes people more sensitive to the effects of cannabis.',
+    L==='nl'?'de HPA-as put het ECS uit bij chronische stress, waardoor de buffer voor cannabiseffecten kleiner wordt.':'the HPA axis depletes the ECS under chronic stress, making the buffer for cannabis effects smaller.'
+  );
+
+  var scenHtml=scenarios.map(function(sc,i){
+    var q=L==='nl'?sc.q_nl:sc.q_en;
+    var a=L==='nl'?sc.a_nl:sc.a_en;
+    return '<div class="scenario-card" style="background:var(--navy2);border:1px solid var(--border2);border-radius:var(--rad);padding:1rem;margin-bottom:8px">'+
+      '<div style="font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:.35rem">'+LANG[L].scenLabel+' '+(i+1)+'</div>'+
+      '<div style="font-size:.9rem;color:var(--text);font-style:italic;margin-bottom:.4rem;line-height:1.45">'+q+'</div>'+
+      '<div id="sc-'+i+'" style="display:none;padding:.7rem;background:rgba(232,147,26,0.06);border-radius:6px;font-size:.8rem;color:var(--text2);line-height:1.6">'+a+'</div>'+
+      '<span style="font-size:.7rem;color:var(--amb);cursor:pointer;font-weight:700" onclick="toggleSc('+i+',this)">'+LANG[L].showAns+'</span>'+
+      '</div>';
+  }).join('');
+
+  window.toggleSc=function(i,btn){
+    var el=document.getElementById('sc-'+i);
+    var vis=el.style.display==='none';
+    el.style.display=vis?'block':'none';
+    btn.textContent=vis?LANG[L].hideAns:LANG[L].showAns;
+  };
+
+  return '<div class="mod-hd"><div class="mod-tag">'+LANG[L].modlbl+' 4 '+LANG[L].oflbl+' 6</div><div class="mod-title">'+MODS[3][L].name+'</div><div class="mod-sub">'+MODS[3][L].short+'</div></div>'+
+    '<p class="body-p">'+(L==='nl'?'Twee klanten kopen hetzelfde product. De ene slaapt fantastisch. De andere wordt angstig. Hoe kan dat? Het antwoord ligt in het ECS van de gebruiker en in factoren die jij als budtender kunt herkennen.':'Two customers buy the same product. One sleeps fantastically. The other becomes anxious. How? The answer lies in the user\'s ECS and in factors you as a budtender can recognise.')+'</p>'+
+    '<div class="callout">'+(L==='nl'?'Er bestaat geen standaard ECS. Genetische variaties, stressniveau, slaapkwaliteit, voeding en medicijngebruik bepalen allemaal hoe iemand op cannabis reageert. Dit is waarom "probeer maar" nooit een goed advies is.':'There is no standard ECS. Genetic variations, stress level, sleep quality, diet and medication use all influence how someone responds to cannabis. This is why "just try it" is never good advice.')+'</div>'+
+    '<div class="sec-lbl">'+(L==='nl'?'Factoren die de reactie bepalen':'Factors that determine the response')+'</div>'+
+    '<div class="igrid">'+
+    '<div class="icard"><div class="icard-ico">🧬</div><div class="icard-title">'+(L==='nl'?'Genetische variaties':'Genetic variations')+'</div><div class="icard-text">'+(L==='nl'?'Het FAAH-gen bepaalt hoe snel anandamide wordt afgebroken. Bepaalde varianten geven meer anandamide en minder angstgevoeligheid. Anderen breken het snel af en zijn gevoeliger voor THC-geinduceerde angst.':'The FAAH gene determines how quickly anandamide breaks down. Certain variants give more anandamide and less anxiety sensitivity. Others break it down quickly and are more susceptible to THC-induced anxiety.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">😰</div><div class="icard-title">'+(L==='nl'?'Chronische stress & HPA-as':'Chronic stress & HPA axis')+'</div><div class="icard-text">'+(L==='nl'?'Bij hoge chronische stress is het ECS al overbelast. De HPA-as (stresssysteem) wordt door het ECS geremd. Als dit systeem uitgeput is, kan THC de balans verder verstoren.':'With high chronic stress the ECS is already overloaded. The HPA axis (stress system) is inhibited by the ECS. If this system is depleted, THC can further disturb the balance.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">🧠</div><div class="icard-title">'+(L==='nl'?'Neurodiversiteit':'Neurodiversity')+'</div><div class="icard-text">'+(L==='nl'?'Autistische mensen hebben aantoonbaar lagere anandamidespiegels (effect size 0.91). ADHD heeft een anders geconfigureerd dopamine-ECS. Dit verklaart sterk afwijkende reacties, ook bij lage doses.':'Autistic people have demonstrably lower anandamide levels (effect size 0.91). ADHD has a differently configured dopamine-ECS. This explains strongly different reactions, even at low doses.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">💊</div><div class="icard-title">'+(L==='nl'?'Medicijninteracties':'Medication interactions')+'</div><div class="icard-text">'+(L==='nl'?'Cannabis wordt afgebroken via CYP2C9 en CYP3A4. Dezelfde leverenzymen als veel medicijnen. Bij polyfarmacie altijd doorverwijzen naar arts of apotheker. Dit is jouw grens.':'Cannabis is broken down via CYP2C9 and CYP3A4. The same liver enzymes as many medications. With polypharmacy always refer to a doctor or pharmacist. This is your boundary.')+'</div></div>'+
+    '</div>'+
+    '<div class="sec-lbl">'+LANG[L].scenLabel+'s</div>'+
+    scenHtml+
+    quizHtml+
+    renderFinalQ(3);
+}
+
+function renderMod5(){
+  var L=lang;
+
+  var dtree=[
+    {q_nl:'Is de klant jonger dan 25 jaar?',q_en:'Is the customer under 25 years old?',yes_nl:'Stop. Je mag cannabis niet adviseren aan minderjarigen. Wettelijk verboden. Voor mensen onder 25 heeft cannabis een bewezen nadelig effect op hersenontwikkeling.',yes_en:'Stop. You may not advise cannabis to minors. Legally prohibited. For people under 25, cannabis has a proven adverse effect on brain development.',yesType:'stop',no_nl:'Ga door naar de volgende vraag.',no_en:'Proceed to the next question.',noType:'proceed',id:'q1'},
+    {q_nl:'Gebruikt de klant psychotische medicatie of heeft hij psychotische episodes gehad?',q_en:'Does the customer use antipsychotic medication or have they had psychotic episodes?',yes_nl:'Stop. Cannabis, met name THC, kan psychotische episodes uitlokken of verergeren bij gevoelige mensen. Verwijs altijd door naar een arts.',yes_en:'Stop. Cannabis, particularly THC, can trigger or worsen psychotic episodes in susceptible people. Always refer to a doctor.',yesType:'stop',no_nl:'Ga door.',no_en:'Proceed.',noType:'proceed',id:'q2'},
+    {q_nl:'Gebruikt de klant medicijnen die via de lever worden afgebroken?',q_en:'Does the customer use medications broken down by the liver?',yes_nl:'Waarschuwing. Cannabis kan medicijnconcentraties veranderen via CYP2C9/CYP3A4. Adviseer de klant eerst met zijn arts of apotheker te spreken. Informeer, verwijs, adviseer niet.',yes_en:'Caution. Cannabis can alter medication concentrations via CYP2C9/CYP3A4. Advise the customer to speak with their doctor or pharmacist first. Inform, refer, do not advise.',yesType:'caution',no_nl:'Ga door.',no_en:'Proceed.',noType:'proceed',id:'q3'},
+    {q_nl:'Is de klant zwanger of geeft ze borstvoeding?',q_en:'Is the customer pregnant or breastfeeding?',yes_nl:'Stop. THC passeert de placenta en gaat over in boedermelk. Geen cannabis adviseren tijdens zwangerschap of lactatie.',yes_en:'Stop. THC crosses the placenta and passes into breast milk. Do not advise cannabis during pregnancy or breastfeeding.',yesType:'stop',no_nl:'Je kunt verantwoord adviseren. Vergeet niet: start laag, ga langzaam.',no_en:'You can advise responsibly. Remember: start low, go slow.',noType:'proceed',id:'q4'},
+  ];
+
+  var dtreeHtml='<div class="dtree">'+dtree.map(function(node,i){
+    return '<div class="dtree-node" id="dtnode-'+i+'">'+
+      '<div class="dtree-q">'+(L==='nl'?node.q_nl:node.q_en)+'</div>'+
+      '<div class="dtree-opts">'+
+      '<button class="dtree-opt yes" onclick="dtreeAnswer('+i+',\'yes\')">'+( L==='nl'?'Ja':'Yes')+'</button>'+
+      '<button class="dtree-opt no" onclick="dtreeAnswer('+i+',\'no\')">'+( L==='nl'?'Nee':'No')+'</button>'+
+      '</div>'+
+      '<div class="dtree-result" id="dtres-'+i+'"></div>'+
+      '</div>';
+  }).join('')+'</div>';
+
+  var quizHtml=renderMiniQ('m5q1',
+    L==='nl'?'Wat is de voornaamste reden om cannabis NIET te adviseren bij iemand met een psychosegeschiedenis?':'What is the main reason NOT to advise cannabis to someone with a history of psychosis?',
+    L==='nl'?['De wet verbiedt het expliciet','THC kan via CB1 psychotische episodes uitlokken of verergeren','CBD maakt psychotische klachten erger','Cannabis is te duur voor psychiatrische patiënten']:['The law explicitly prohibits it','THC can trigger or worsen psychotic episodes via CB1','CBD makes psychotic symptoms worse','Cannabis is too expensive for psychiatric patients'],
+    1,
+    L==='nl'?'Goed. THC bindt via CB1 aan receptoren in het limbisch systeem en kan bij genetische kwetsbaarheid psychotische episodes uitlokken. Dit is een van de best gedocumenteerde risico\'s van cannabis.':'Correct. THC binds via CB1 to receptors in the limbic system and can trigger psychotic episodes in people with genetic vulnerability. This is one of the best-documented risks of cannabis.',
+    L==='nl'?'THC kan via CB1-binding psychotische episodes uitlokken bij genetisch kwetsbare mensen.':'THC can trigger psychotic episodes in genetically vulnerable people via CB1 binding.'
+  );
+
+  window.dtreeAnswer=function(i,ans){
+    var node=dtree[i];
+    var res=document.getElementById('dtres-'+i);
+    var text=ans==='yes'?(L==='nl'?node.yes_nl:node.yes_en):(L==='nl'?node.no_nl:node.no_en);
+    var type=ans==='yes'?node.yesType:node.noType;
+    res.textContent=text;
+    res.className='dtree-result visible '+type;
+    document.querySelectorAll('#dtnode-'+i+' .dtree-opt').forEach(function(b){b.style.opacity='.5';b.disabled=true;});
+  };
+
+  return '<div class="mod-hd"><div class="mod-tag">'+LANG[L].modlbl+' 5 '+LANG[L].oflbl+' 6</div><div class="mod-title">'+MODS[4][L].name+'</div><div class="mod-sub">'+MODS[4][L].short+'</div></div>'+
+    '<p class="body-p">'+(L==='nl'?'Een goede budtender kent de risico\'s. Niet om mensen bang te maken, maar om eerlijk en verantwoord te kunnen adviseren. Cannabis is niet gevaarlijk voor de meeste mensen, maar er zijn groepen waarbij voorzichtigheid geboden is. Die ken jij als professional.':'A good budtender knows the risks. Not to scare people, but to be able to advise honestly and responsibly. Cannabis is not dangerous for most people, but there are groups where caution is required. You know these as a professional.')+'</p>'+
+    '<div class="callout">'+(L==='nl'?'Verantwoord adviseren betekent ook weten wanneer je doorverwijst. Dat is geen zwakte, dat is professionaliteit. Je bent een budtender, geen arts of therapeut. Je grens kennen maakt je beter in je vak.':'Responsible advising also means knowing when to refer. That is not weakness, that is professionalism. You are a budtender, not a doctor or therapist. Knowing your boundary makes you better at your job.')+'</div>'+
+    '<div class="sec-lbl">'+(L==='nl'?'Risicogroepen':'Risk groups')+'</div>'+
+    '<div class="risk-grid">'+
+    '<div class="risk-card low"><div class="risk-title">'+(L==='nl'?'Laag risico — ga door':'Low risk — proceed')+'</div><div class="risk-text">'+(L==='nl'?'Gezonde volwassenen boven 25, geen psychosegeschiedenis, geen polyfarmacie, niet zwanger. Start laag, ga langzaam. Informeer en adviseer verantwoord.':'Healthy adults over 25, no psychosis history, no polypharmacy, not pregnant. Start low, go slow. Inform and advise responsibly.')+'</div></div>'+
+    '<div class="risk-card mid"><div class="risk-title">'+(L==='nl'?'Voorzichtigheid — verwijs eerst':'Caution — refer first')+'</div><div class="risk-text">'+(L==='nl'?'Medicijngebruikers (CYP-interacties), mensen met hart- en vaatziekten, chronische stressklachten, mensen die voor het eerst gebruiken na lange abstinentie.':'Medication users (CYP interactions), people with cardiovascular disease, chronic stress complaints, people using for the first time after long abstinence.')+'</div></div>'+
+    '<div class="risk-card high"><div class="risk-title">'+(L==='nl'?'Hoog risico — adviseer niet':'High risk — do not advise')+'</div><div class="risk-text">'+(L==='nl'?'Onder 25 jaar, psychosegeschiedenis of psychotische episodes, zwangerschap of borstvoeding, actief psychotische symptomen. Verwijs altijd door.':'Under 25, history of psychosis or psychotic episodes, pregnancy or breastfeeding, actively psychotic symptoms. Always refer.')+'</div></div>'+
+    '</div>'+
+    '<div class="sec-lbl">'+LANG[L].dtreeLabel+'</div>'+
+    dtreeHtml+
+    quizHtml+
+    renderFinalQ(4);
+}
+
+function renderMod6(){
+  var L=lang;
+  var t=LANG[L];
+
+  var profiles=t.pbProfiles;
+  var goals=t.pbGoals;
+  var exps=t.pbExp;
+
+  var pbState={profile:-1,goal:-1,exp:-1};
+
+  function buildPbAdvice(){
+    if(pbState.profile<0||pbState.goal<0||pbState.exp<0) return;
+    var p=profiles[pbState.profile];
+    var g=goals[pbState.goal];
+    var e=exps[pbState.exp];
+    var isFirst=pbState.exp===0;
+    var isAnxious=pbState.profile===2||pbState.goal===1;
+    var isPain=pbState.goal===3||pbState.profile===4;
+    var isSleep=pbState.goal===0||pbState.profile===5;
+    var isNeuro=pbState.profile===3;
+    var advice='';
+    var badges='';
+    var warning='';
+    if(isFirst){
+      badges+='<span class="pb-result-badge caution">'+(L==='nl'?'Eerste keer':'First time')+'</span>';
+      advice+=(L==='nl'?'Lage dosis. Één trekje of micro-dosis. Geen eetbare cannabis. Bekende omgeving. Wacht 15 minuten voor je meer neemt.':'Low dose. One puff or micro-dose. No edibles. Familiar environment. Wait 15 minutes before taking more.')+' ';
+    }
+    if(isAnxious){
+      badges+='<span class="pb-result-badge caution">'+(L==='nl'?'Angstprofiel':'Anxiety profile')+'</span>';
+      advice+=(L==='nl'?'Hoog CBD, lage THC. Terpenen: limoneen of linalool voor anxiolytisch effect. Vermijd pure THC-producten.':'High CBD, low THC. Terpenes: limonene or linalool for anxiolytic effect. Avoid pure THC products.')+' ';
+    }
+    if(isPain){
+      badges+='<span class="pb-result-badge good">'+(L==='nl'?'Pijnprofiel':'Pain profile')+'</span>';
+      advice+=(L==='nl'?'THC voor pijnmodulatie via CB1 in ruggenmerg. CBD als adjuvant voor ontsteking via CB2. Beta-caryofylleen als terpeen voor extra CB2-activiteit.':'THC for pain modulation via CB1 in spinal cord. CBD as adjuvant for inflammation via CB2. Beta-caryophyllene as terpene for extra CB2 activity.')+' ';
+    }
+    if(isSleep){
+      badges+='<span class="pb-result-badge good">'+(L==='nl'?'Slaapprofiel':'Sleep profile')+'</span>';
+      advice+=(L==='nl'?'CBN of CBD voor slaapinitiatie. Myrceen als terpeen voor sederend effect. Inhalatie voor snelste onset. Overdag testen met lage dosis.':'CBN or CBD for sleep initiation. Myrcene as terpene for sedating effect. Inhalation for fastest onset. Test during daytime with low dose.')+' ';
+    }
+    if(isNeuro){
+      badges+='<span class="pb-result-badge caution">'+(L==='nl'?'Neurodivergent':'Neurodivergent')+'</span>';
+      advice+=(L==='nl'?'Reacties kunnen sterk afwijken van neurotypische norm. Extra voorzichtigheid met dosis. Leg het ECS-mechanisme uit aan de klant zodat zij zelf regie kunnen nemen.':'Reactions can strongly deviate from neurotypical norm. Extra caution with dose. Explain the ECS mechanism to the customer so they can take control.')+' ';
+    }
+    if(!advice) advice=L==='nl'?'Start laag, ga langzaam. Pas het product aan op basis van de eerste ervaring.':'Start low, go slow. Adjust the product based on the first experience.';
+    if(pbState.profile===2&&pbState.exp===0) warning=L==='nl'?'Let op: angstig profiel + eerste keer = verhoogd risico op negatieve ervaring. Begin extra laag.':'Caution: anxious profile + first time = increased risk of negative experience. Start extra low.';
+    var el=document.getElementById('pb-result');
+    el.className='pb-result visible';
+    el.innerHTML='<div class="pb-result-title">'+(L==='nl'?'Advies voor '+p+' — doel: '+g:'Advice for '+p+' — goal: '+g)+'</div>'+badges+'<div class="pb-result-text">'+advice+'</div>'+(warning?'<div class="pb-result-warning">⚠️ '+warning+'</div>':'');
+  }
+
+  window.pbSelect=function(type,idx,el){
+    pbState[type]=idx;
+    el.closest('.pb-opts').querySelectorAll('.pb-opt').forEach(function(b){b.classList.remove('active')});
+    el.classList.add('active');
+    buildPbAdvice();
+  };
+
+  var quizHtml=renderMiniQ('m6q1',
+    L==='nl'?'Wat is de kern van bewust adviseren als budtender?':'What is the core of conscious advising as a budtender?',
+    L==='nl'?['Zoveel mogelijk producten kennen','Van productgericht naar doelgericht: welk ECS-domein wil de klant ondersteunen?','Altijd CBD aanraden boven THC','Klanten doorverwijzen naar online informatie']:['Knowing as many products as possible','From product-oriented to goal-oriented: which ECS domain does the customer want to support?','Always recommend CBD over THC','Referring customers to online information'],
+    1,
+    L==='nl'?'Precies. De verschuiving van "welk product?" naar "welk domein van het ECS wil je ondersteunen?" is de kern van professioneel advies.':'Exactly. The shift from "which product?" to "which domain of the ECS do you want to support?" is the core of professional advice.',
+    L==='nl'?'de kern is de verschuiving van product-denken naar ECS-domein-denken.':'the core is the shift from product-thinking to ECS-domain-thinking.'
+  );
+
+  var pbHtml='<div class="pb-wrap">'+
+    '<div class="pb-title">'+(L==='nl'?'Productbouwer — bouw een advies':'Product builder — build an advice')+'</div>'+
+    '<div class="pb-step"><div class="pb-step-label">'+t.pbStep1+'</div><div class="pb-opts">'+profiles.map(function(p,i){return '<button class="pb-opt" onclick="pbSelect(\'profile\','+i+',this)">'+p+'</button>';}).join('')+'</div></div>'+
+    '<div class="pb-step"><div class="pb-step-label">'+t.pbStep2+'</div><div class="pb-opts">'+goals.map(function(g,i){return '<button class="pb-opt" onclick="pbSelect(\'goal\','+i+',this)">'+g+'</button>';}).join('')+'</div></div>'+
+    '<div class="pb-step"><div class="pb-step-label">'+t.pbStep3+'</div><div class="pb-opts">'+exps.map(function(e,i){return '<button class="pb-opt" onclick="pbSelect(\'exp\','+i+',this)">'+e+'</button>';}).join('')+'</div></div>'+
+    '<div class="pb-result" id="pb-result"></div>'+
+    '</div>';
+
+  return '<div class="mod-hd"><div class="mod-tag">'+LANG[L].modlbl+' 6 '+LANG[L].oflbl+' 6</div><div class="mod-title">'+MODS[5][L].name+'</div><div class="mod-sub">'+MODS[5][L].short+'</div></div>'+
+    '<p class="body-p">'+(L==='nl'?'De beste budtenders zijn geen verkopers. Ze zijn gidsen. Ze helpen klanten van onbewust naar bewust gebruik. Dat begint bij de juiste vragen, een eerlijk gesprek, en de kennis om producten te koppelen aan biologische doelen.':'The best budtenders are not salespeople. They are guides. They help customers from unconscious to conscious use. That starts with the right questions, an honest conversation, and knowledge to connect products to biological goals.')+'</p>'+
+    '<div class="callout">'+(L==='nl'?'Een klant die weet waarom een product voor hem werkt, is een klant die terugkomt. Niet voor het product, maar voor het begrip dat jij biedt. Dat is de waarde van ECS-kennis op de werkvloer.':'A customer who understands why a product works for them is a customer who comes back. Not for the product, but for the understanding you offer. That is the value of ECS knowledge on the shop floor.')+'</div>'+
+    '<div class="sec-lbl">'+(L==='nl'?'De vier vragen van bewust adviseren':'The four questions of conscious advising')+'</div>'+
+    '<div class="igrid">'+
+    '<div class="icard"><div class="icard-ico">🎯</div><div class="icard-title">'+(L==='nl'?'Wat wil je reguleren?':'What do you want to regulate?')+'</div><div class="icard-text">'+(L==='nl'?'Slaap, angst, pijn, focus? Dit is het startpunt. Niet "wil je high worden?" maar "welk domein van jouw ECS loopt extra hard?"':'Sleep, anxiety, pain, focus? This is the starting point. Not "do you want to get high?" but "which domain of your ECS is working overtime?"')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">📊</div><div class="icard-title">'+(L==='nl'?'Wat zijn je ervaringen?':'What are your experiences?')+'</div><div class="icard-text">'+(L==='nl'?'Eerste keer? Eerdere negatieve ervaringen? Medicatie? Neurodivergentie? Meer context = beter advies.':'First time? Previous negative experiences? Medication? Neurodivergence? More context = better advice.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">⚗️</div><div class="icard-title">'+(L==='nl'?'Welk profiel past?':'Which profile fits?')+'</div><div class="icard-text">'+(L==='nl'?'Hoog THC voor pijn en eetlust. Hoog CBD voor angst. Limoneen/linalool voor stress. Myrceen voor slaap. Pineen voor focus. Beta-caryofylleen voor ontsteking.':'High THC for pain and appetite. High CBD for anxiety. Limonene/linalool for stress. Myrcene for sleep. Pinene for focus. Beta-caryophyllene for inflammation.')+'</div></div>'+
+    '<div class="icard"><div class="icard-ico">📏</div><div class="icard-title">'+(L==='nl'?'Start laag, ga langzaam':'Start low, go slow')+'</div><div class="icard-text">'+(L==='nl'?'Biologisch advies, geen cliche. Elk ECS reageert anders. Een lage startdosis geeft regie en voorkomt overweldiging.':'Biological advice, not a cliche. Every ECS responds differently. A low starting dose gives control and prevents overwhelm.')+'</div></div>'+
+    '</div>'+
+    '<div class="sec-lbl">'+(L==='nl'?'Productbouwer — interactief':'Product builder — interactive')+'</div>'+
+    pbHtml+
+    quizHtml+
+    renderFinalQ(5);
+}
+
+/* ===================== HELPERS ===================== */
+
+function renderMiniQ(id,q,opts,correct,feedbackOk,feedbackWrongSuffix){
+  var optHtml=opts.map(function(o,i){
+    return '<div class="mini-opt" id="'+id+'-opt-'+i+'" onclick="answerMiniQ(\''+id+'\','+i+','+correct+',\''+feedbackOk.replace(/'/g,"\\'")+'\',\''+feedbackWrongSuffix.replace(/'/g,"\\'")+'\')">'+o+'</div>';
+  }).join('');
+  return '<div class="mini-q-wrap"><div class="mini-q-label">'+( lang==='nl'?'Tussenvraag':'Quick check')+'</div>'+
+    '<div class="mini-q-text">'+q+'</div>'+
+    '<div class="mini-opts">'+optHtml+'</div>'+
+    '<div class="mini-feedback" id="'+id+'-fb"></div>'+
+    '</div>';
+}
+
+window.answerMiniQ=function(id,idx,correct,okText,wrongSuffix){
+  if(miniQuizState[id]) return;
+  miniQuizState[id]=true;
+  var opts=document.querySelectorAll('[id^="'+id+'-opt-"]');
+  opts.forEach(function(o){o.style.pointerEvents='none';});
+  var sel=document.getElementById(id+'-opt-'+idx);
+  var fb=document.getElementById(id+'-fb');
+  var L=lang;
+  if(idx===correct){
+    if(sel) sel.className='mini-opt correct';
+    if(fb){fb.textContent=LANG[L].miniCorrect+' '+okText;fb.className='mini-feedback visible ok';}
+  } else {
+    if(sel) sel.className='mini-opt wrong';
+    var cor=document.getElementById(id+'-opt-'+correct);
+    if(cor) cor.className='mini-opt correct';
+    if(fb){fb.textContent=LANG[L].miniWrong+wrongSuffix;fb.className='mini-feedback visible nope';}
+  }
+};
+
+function renderFinalQ(modIdx){
+  var L=lang;
+  var finalQs=[
+    {nl:{q:'Welk enzym breekt anandamide af in het lichaam?',opts:['MAGL','FAAH','CYP2C9','CB1'],c:1,ok:'FAAH (Fatty Acid Amide Hydrolase) breekt anandamide af. CBD remt FAAH, waardoor anandamide langer actief blijft.',w:'FAAH breekt anandamide af. MAGL breekt 2-AG af. CBD remt FAAH.'},en:{q:'Which enzyme breaks down anandamide in the body?',opts:['MAGL','FAAH','CYP2C9','CB1'],c:1,ok:'FAAH (Fatty Acid Amide Hydrolase) breaks down anandamide. CBD inhibits FAAH, keeping anandamide active longer.',w:'FAAH breaks down anandamide. MAGL breaks down 2-AG. CBD inhibits FAAH.'}},
+    {nl:{q:'Wat is het entourage-effect?',opts:['THC maakt andere cannabinoiden sterker','Cannabinoiden en terpenen versterken en moduleren elkaars effect','CBD neutraliseert het effect van THC volledig','Het gecombineerde effect van indica en sativa'],c:1,ok:'Precies. Het entourage-effect beschrijft hoe cannabinoiden en terpenen samenwerken en elkaars effecten moduleren.',w:'het entourage-effect beschrijft de samenwerking tussen cannabinoiden en terpenen.'},en:{q:'What is the entourage effect?',opts:['THC makes other cannabinoids stronger','Cannabinoids and terpenes enhance and modulate each other\'s effects','CBD fully neutralises the effect of THC','The combined effect of indica and sativa'],c:1,ok:'Exactly. The entourage effect describes how cannabinoids and terpenes work together and modulate each other\'s effects.',w:'the entourage effect describes the cooperation between cannabinoids and terpenes.'}},
+    {nl:{q:'Welke toedieningsvorm heeft de langste werkingsduur?',opts:['Inhalatie','Sublinguaal','Oraal (eetbaar)','Vaporiseren'],c:2,ok:'Orale inname heeft de langste werkingsduur van 4-8 uur, omdat het via de lever wordt verwerkt tot 11-hydroxy-THC, wat langer actief blijft.',w:'orale inname heeft de langste duur (4-8 uur) vanwege verwerking via de lever.'},en:{q:'Which administration route has the longest duration of action?',opts:['Inhalation','Sublingual','Oral (edible)','Vaporising'],c:2,ok:'Oral ingestion has the longest duration of 4-8 hours, because it is processed via the liver into 11-hydroxy-THC, which remains active longer.',w:'oral ingestion has the longest duration (4-8 hours) due to liver processing.'}},
+    {nl:{q:'Welke factoren bepalen HOW sterk iemand op cannabis reageert?',opts:['Alleen de hoeveelheid THC in het product','Genetica (FAAH-gen), stressniveau, medicijngebruik en neurodiversiteit','Alleen of iemand ervaring heeft met cannabis','Het merk en de kwaliteit van het product'],c:1,ok:'Precies. Meerdere biologische factoren bepalen de reactie: genetica, ECS-toestand, stressniveau, medicatie en neurologisch profiel.',w:'genetica, ECS-toestand (stress/HPA-as), medicijngebruik en neurodiversiteit bepalen samen de reactie.'},en:{q:'Which factors determine HOW strongly someone reacts to cannabis?',opts:['Only the amount of THC in the product','Genetics (FAAH gene), stress level, medication use and neurodiversity','Only whether someone has experience with cannabis','The brand and quality of the product'],c:1,ok:'Exactly. Multiple biological factors determine the response: genetics, ECS state, stress level, medication and neurological profile.',w:'genetics, ECS state (stress/HPA axis), medication use and neurodiversity together determine the response.'}},
+    {nl:{q:'Aan welke groep mag je cannabis NOOIT adviseren?',opts:['Mensen met chronische pijn','Mensen jonger dan 25 jaar','Mensen die al eens een slechte ervaring hadden','Mensen die vegetarisch eten'],c:1,ok:'Correct. Voor mensen onder 25 jaar heeft cannabis een bewezen nadelig effect op hersenontwikkeling. Dit is zowel wetenschappelijk als juridisch de grens.',w:'mensen jonger dan 25 jaar vallen buiten het bereik van verantwoord advies vanwege hersenontwikkeling.'},en:{q:'To which group should you NEVER advise cannabis?',opts:['People with chronic pain','People under 25 years old','People who have previously had a bad experience','People who eat vegetarian'],c:1,ok:'Correct. For people under 25, cannabis has a proven adverse effect on brain development. This is both scientifically and legally the boundary.',w:'people under 25 are outside the scope of responsible advice due to brain development.'}},
+    {nl:{q:'Wat is de kern van bewust adviseren als budtender?',opts:['Zoveel mogelijk producten verkopen','Klanten helpen begrijpen welk ECS-domein ze willen ondersteunen','Altijd CBD aanraden in plaats van THC','Klanten doorverwijzen naar een arts voor elk advies'],c:1,ok:'Precies. De verschuiving van product-denken naar ECS-domein-denken is de kern van professioneel, bewust adviseren.',w:'de kern is de verschuiving naar ECS-domein-denken: welk systeem wil de klant ondersteunen?'},en:{q:'What is the core of conscious advising as a budtender?',opts:['Selling as many products as possible','Helping customers understand which ECS domain they want to support','Always recommending CBD instead of THC','Referring customers to a doctor for every piece of advice'],c:1,ok:'Exactly. The shift from product-thinking to ECS-domain-thinking is the core of professional, conscious advising.',w:'the core is the shift to ECS-domain-thinking: which system does the customer want to support?'}},
+  ];
+  var fq=finalQs[modIdx];
+  var d=fq[L];
+  var id='fq-'+modIdx;
+  var optsHtml=d.opts.map(function(o,i){
+    return '<div class="quiz-option" id="'+id+'-opt-'+i+'" onclick="answerFinalQ(\''+id+'\','+i+','+d.c+','+modIdx+',\''+d.ok.replace(/'/g,"\\'")+'\',\''+d.w.replace(/'/g,"\\'")+'\')">'+
+      '<div class="quiz-radio"></div><span>'+o+'</span></div>';
+  }).join('');
+  return '<div class="mini-q-wrap" style="margin-top:1.5rem;border-color:rgba(232,147,26,0.3)">'+
+    '<div class="mini-q-label" style="color:var(--amb)">'+( L==='nl'?'Kennischeck':'Knowledge check')+'</div>'+
+    '<div class="mini-q-text">'+d.q+'</div>'+
+    '<div>'+optsHtml+'</div>'+
+    '<div class="quiz-feedback" id="'+id+'-fb"></div>'+
+    '</div>'+
+    '<div class="mod-nav">'+
+    '<button class="btn-mod" onclick="goMod(-1)" '+(modIdx===0?'disabled':'')+'>'+LANG[L].prev+'</button>'+
+    '<button class="btn-mod primary" id="fq-next-'+modIdx+'" onclick="goMod(1)" '+(modAnswered[modIdx]?'':'disabled')+'>'+( modIdx===5?LANG[L].finish:LANG[L].next)+'</button>'+
+    '</div>';
+}
+
+window.answerFinalQ=function(id,idx,correct,modIdx,okText,wrongText){
+  if(modAnswered[modIdx]) return;
+  modAnswered[modIdx]=true;
+  modSelections[modIdx]=idx;
+  var opts=document.querySelectorAll('[id^="'+id+'-opt-"]');
+  opts.forEach(function(o){o.style.pointerEvents='none';});
+  var fb=document.getElementById(id+'-fb');
+  var L=lang;
+  if(idx===correct){
+    var sel=document.getElementById(id+'-opt-'+idx);
+    if(sel){sel.className='quiz-option correct';sel.querySelector('.quiz-radio').style.background='var(--green2)';sel.querySelector('.quiz-radio').style.borderColor='var(--green2)';}
+    if(fb){fb.textContent=LANG[L].correct+' '+okText;fb.className='quiz-feedback visible ok';}
+  } else {
+    var selEl=document.getElementById(id+'-opt-'+idx);
+    if(selEl){selEl.className='quiz-option wrong';selEl.querySelector('.quiz-radio').style.background='var(--red)';selEl.querySelector('.quiz-radio').style.borderColor='var(--red)';}
+    var corEl=document.getElementById(id+'-opt-'+correct);
+    if(corEl){corEl.className='quiz-option correct';corEl.querySelector('.quiz-radio').style.background='var(--green2)';corEl.querySelector('.quiz-radio').style.borderColor='var(--green2)';}
+    if(fb){fb.textContent=LANG[L].wrong+' '+wrongText;fb.className='quiz-feedback visible nope';}
+  }
+  var nb=document.getElementById('fq-next-'+modIdx);
+  if(nb) nb.removeAttribute('disabled');
+};
+
+/* ===================== NAVIGATION ===================== */
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.textContent.trim()===l.toUpperCase())});
+  updateAllText();
+  buildModOvGrid();
+  if(document.getElementById('training').style.display!=='none') renderCurrentMod();
+  if(document.getElementById('certpage').style.display!=='none') showCert();
+}
+
+function updateAllText(){
+  var t=LANG[lang];
+  var ids={
+    't-navcert':t.navcert,'t-navcta':t.navcta,'t-eyebrow':t.eyebrow,
+    't-h1em':t.h1em,'t-h1b':t.h1b,'t-h1sub':t.h1sub,'t-hdesc':t.hdesc,
+    't-hbtn1':t.hbtn1,'t-hbtn2':t.hbtn2,
+    't-hs1':t.hs1,'t-hs2':t.hs2,'t-hs3':t.hs3,'t-hs4':t.hs4,
+    't-why-eye':t.whyEye,'t-why-title':t.whyTitle,'t-why-sub':t.whySub,
+    't-f1t':t.f1t,'t-f1x':t.f1x,'t-f2t':t.f2t,'t-f2x':t.f2x,
+    't-f3t':t.f3t,'t-f3x':t.f3x,'t-f4t':t.f4t,'t-f4x':t.f4x,
+    't-f5t':t.f5t,'t-f5x':t.f5x,'t-f6t':t.f6t,'t-f6x':t.f6x,
+    't-mods-eye':t.modsEye,'t-start-eye':t.startEye,'t-start-title':t.startTitle,
+    't-namelbl':t.namelbl,'t-startbtn':t.startbtn,
+  };
+  Object.keys(ids).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=ids[id];});
+  var ni=document.getElementById('name-inp');if(ni)ni.placeholder=t.nameph;
+}
+
+function buildModOvGrid(){
+  var L=lang;
+  var el=document.getElementById('mod-ov-grid');
+  if(!el) return;
+  el.innerHTML=MODS.map(function(m,i){
+    return '<div class="mod-ov-item"><div class="mod-ov-num">'+(i+1)+'</div><div class="mod-ov-name">'+m[L].name+'</div><div class="mod-ov-sub">'+m[L].short+'</div></div>';
+  }).join('');
+}
+
+function scrollToStart(){document.getElementById('start-section').scrollIntoView({behavior:'smooth'});}
+
+function startTraining(){
+  var inp=document.getElementById('name-inp');
+  participantName=inp?inp.value.trim():'';
+  document.getElementById('landing').style.display='none';
+  document.getElementById('training').style.display='block';
+  document.getElementById('prog-wrap').style.display='block';
+  curMod=0;
+  renderCurrentMod();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderCurrentMod(){
+  updateProgress();
+  var content=MODS[curMod].render();
+  if(content!==undefined&&content!==''){
+    document.getElementById('train-content').innerHTML='<div class="anim">'+content+'</div>';
+  }
+}
+
+function updateProgress(){
+  var L=lang;
+  var pct=Math.round((curMod/MODS.length)*100);
+  var pf=document.getElementById('prog-fill');
+  if(pf) pf.style.width=pct+'%';
+  var pp=document.getElementById('prog-pct');
+  if(pp) pp.textContent=pct+'%';
+  var tp=document.getElementById('t-prog');
+  if(tp) tp.textContent=LANG[L].prog(curMod);
+  var dots=document.getElementById('mod-dots');
+  if(!dots) return;
+  dots.innerHTML='';
+  for(var i=0;i<MODS.length;i++){
+    var d=document.createElement('div');
+    d.className='mod-dot'+(i<curMod?' done':i===curMod?' active':'');
+    (function(idx){d.onclick=function(){if(idx<=curMod){curMod=idx;miniQuizState={};renderCurrentMod();window.scrollTo({top:0,behavior:'smooth'});}};})(i);
+    dots.appendChild(d);
+  }
+}
+
+function goMod(dir){
+  if(dir===1&&curMod<MODS.length&&!modAnswered[curMod]){
+    alert(LANG[lang].unanswered);return;
+  }
+  curMod=Math.max(0,Math.min(MODS.length,curMod+dir));
+  miniQuizState={};
+  if(curMod>=MODS.length){showCert();}
+  else{renderCurrentMod();window.scrollTo({top:0,behavior:'smooth'});}
+}
+
+function showCert(){
+  document.getElementById('training').style.display='none';
+  document.getElementById('prog-wrap').style.display='none';
+  document.getElementById('certpage').style.display='block';
+  var L=lang, t=LANG[L];
+  var name=participantName||'—';
+  var today=new Date();
+  var ds=today.toLocaleDateString(L==='nl'?'nl-NL':'en-GB',{year:'numeric',month:'long',day:'numeric'});
+  var ids={
+    't-ceye':t.ceye,'t-ctitle':t.ctitle,'t-csub':t.csub,'t-cpresents':t.cpresents,
+    't-ccourse':t.ccourse,'t-csiglbl':t.csiglbl,'t-cprint':t.cprint,'t-crestart':t.crestart,
+    't-ctatitle':t.ctatitle,'t-ctasub':t.ctasub,'t-ctabtn':t.ctabtn,
+  };
+  Object.keys(ids).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=ids[id];});
+  document.getElementById('cert-name-el').textContent=name;
+  document.getElementById('cert-date-el').textContent=ds;
+  document.getElementById('cert-mods-el').innerHTML=t.certMods.map(function(m){
+    return '<div class="cert-mod-item"><span class="cert-check">✓</span><span>'+m+'</span></div>';
+  }).join('');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showLanding(){
+  document.getElementById('training').style.display='none';
+  document.getElementById('certpage').style.display='none';
+  document.getElementById('prog-wrap').style.display='none';
+  document.getElementById('landing').style.display='block';
+}
+
+function restartAll(){
+  modAnswered=new Array(6).fill(false);
+  modSelections=new Array(6).fill(-1);
+  miniQuizState={};
+  curMod=0;
+  showLanding();
+}
+
+buildModOvGrid();
+</script>
+</body>
+</html>
